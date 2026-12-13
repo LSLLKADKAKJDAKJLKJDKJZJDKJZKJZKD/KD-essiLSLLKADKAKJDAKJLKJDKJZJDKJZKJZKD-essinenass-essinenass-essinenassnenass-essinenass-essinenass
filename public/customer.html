@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#050a12">
+<title>My Account | ULTRA UP STORE</title><link rel="icon" href="/logo.webp"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#050910;--panel:#0b1424;--panel2:#101e34;--line:#1b3554;--muted:#8ca2bd;--text:#edf5ff;--cyan:#29c8ed;--blue:#327dff;--green:#35d6a0;--red:#ff6d7d;--shadow:0 24px 80px #0008}*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 12% 10%,#102d5a88,transparent 38%),radial-gradient(ellipse at 92% 18%,#064b5580,transparent 32%),linear-gradient(145deg,#050910,#03070d 65%,#06101b);color:var(--text);font-family:Manrope,Arial,sans-serif}body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.17;background-image:linear-gradient(#25466b33 1px,transparent 1px),linear-gradient(90deg,#25466b33 1px,transparent 1px);background-size:46px 46px;mask-image:linear-gradient(to bottom,#000,transparent 90%)}a{color:inherit;text-decoration:none}button,input{font:inherit}.hidden{display:none!important}.topbar{height:76px;border-bottom:1px solid #1b2b42;background:#07101ddf;backdrop-filter:blur(18px);display:flex;align-items:center;justify-content:space-between;padding:0 max(28px,calc((100vw - 1260px)/2));position:sticky;top:0;z-index:5}.brand{display:flex;align-items:center;gap:12px;font-weight:900;letter-spacing:2px;font-size:13px}.brand img{width:42px;height:42px;border-radius:13px;object-fit:cover;box-shadow:0 0 24px #28c9ed55}.brand span{color:var(--cyan)}.top-actions{display:flex;align-items:center;gap:10px}.btn{border:1px solid #245078;background:linear-gradient(110deg,#246af0,#20bde9);color:white;padding:12px 18px;border-radius:12px;font-size:12px;font-weight:900;letter-spacing:.4px;cursor:pointer;box-shadow:0 8px 26px #1476e344;transition:.2s}.btn:hover{transform:translateY(-2px);filter:brightness(1.12)}.btn.ghost{background:#101b2b;border-color:#263b58;box-shadow:none;color:#dcecff}.btn:disabled{opacity:.55;cursor:wait;transform:none}.wrap{width:min(1240px,calc(100% - 40px));margin:36px auto 70px}.login-shell{min-height:650px;display:grid;grid-template-columns:1fr 1fr;border:1px solid #31577b;border-radius:28px;overflow:hidden;background:linear-gradient(125deg,#101d35,#0a1425 48%,#0b1c36);box-shadow:var(--shadow);position:relative}.login-shell:after{content:"";position:absolute;inset:0 0 0 50%;background:radial-gradient(circle at 70% 22%,#168fe0aa,transparent 44%),linear-gradient(135deg,#1d4eaa88,#07172d);pointer-events:none}.login-left{padding:64px 7%;display:flex;flex-direction:column;justify-content:center;position:relative;z-index:1}.eyebrow{color:#70d5ff;font-size:11px;letter-spacing:2px;font-weight:900}.login-left h1{font-size:clamp(34px,4vw,54px);letter-spacing:-2px;line-height:1.08;margin:20px 0 12px}.lead{color:#9db0c8;font-size:14px;line-height:1.8;max-width:480px}.form-area{margin-top:34px;max-width:490px}.label{display:block;font-size:11px;font-weight:900;letter-spacing:1.1px;color:#d8e6f7;margin-bottom:10px}.input{width:100%;border:1px solid #2b4565;background:#0b1422;color:white;border-radius:14px;padding:17px 18px;outline:none;font-size:14px;transition:.2s}.input:focus{border-color:#28c7ed;box-shadow:0 0 0 4px #24c9ed1c}.wide{width:100%;margin-top:17px;padding:17px}.hint{font-size:12px;color:#90a6bf;line-height:1.7;margin:14px 0 0}.error{color:#ff8b98;font-size:12px;min-height:20px;margin-top:12px}.login-right{position:relative;z-index:1;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:48px}.logo-orbit{width:230px;height:230px;border-radius:38px;display:grid;place-items:center;position:relative;background:linear-gradient(145deg,#ffffff18,#ffffff04);border:1px solid #a8d8ff55;box-shadow:0 25px 80px #001b4d99,inset 0 0 45px #7cbaff22;transform:rotate(-7deg);animation:float 6s ease-in-out infinite}.logo-orbit:before,.logo-orbit:after{content:"";position:absolute;inset:18px;border:1px solid #a4d9ff55;border-radius:34px;transform:rotate(13deg)}.logo-orbit:after{inset:-20px;transform:rotate(-10deg);border-color:#8bbdff44}.logo-orbit img{width:116px;height:116px;object-fit:cover;border-radius:30px;box-shadow:0 0 45px #24b8ff88;transform:rotate(7deg)}.benefits{list-style:none;padding:0;margin:70px 0 0;display:grid;gap:18px;color:#e2edff;font-size:13px;font-weight:800}.benefits li:before{content:"✓";display:inline-grid;place-items:center;width:21px;height:21px;border-radius:50%;background:#d9e8ff38;color:#fff;margin-right:12px}.code-box{font-size:26px;letter-spacing:13px;text-align:center;font-weight:900}.back-link{border:0;background:none;color:#7edaff;font-size:12px;font-weight:800;cursor:pointer;padding:0;margin-top:18px}.dashboard{display:grid;grid-template-columns:250px 1fr;gap:26px}.sidebar,.card{background:linear-gradient(150deg,#101d32eF,#080f1b);border:1px solid var(--line);border-radius:22px;box-shadow:0 16px 50px #0004}.sidebar{padding:20px;height:max-content;position:sticky;top:98px}.profile{display:flex;align-items:center;gap:12px;padding:6px 2px 20px;border-bottom:1px solid #20344e}.avatar{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#3286ff,#26c6e9);font-size:17px;font-weight:900;box-shadow:0 0 22px #2c91ff55}.profile b{font-size:12px;display:block;max-width:155px;overflow:hidden;text-overflow:ellipsis}.profile small{color:var(--muted);font-size:10px}.nav-label{font-size:9px;letter-spacing:1.6px;color:#7188a6;font-weight:900;margin:23px 8px 9px}.side-link{width:100%;padding:13px 12px;border:1px solid transparent;background:none;color:#a9bad0;text-align:left;border-radius:11px;cursor:pointer;font-size:12px;font-weight:800;margin:3px 0}.side-link:hover,.side-link.active{background:#17304a;border-color:#32648a;color:#7cdbff;box-shadow:0 0 20px #168fe022}.main{min-width:0}.welcome{padding:27px 30px;display:flex;align-items:center;justify-content:space-between;gap:20px;background:radial-gradient(circle at 90% 20%,#1a96bd77,transparent 38%),linear-gradient(115deg,#14294a,#102b4b);border-color:#35648c}.welcome h1{margin:7px 0 3px;font-size:32px;letter-spacing:-1.3px}.welcome p{margin:0;color:#a6bad4;font-size:12px}.welcome .avatar{width:64px;height:64px;font-size:24px;flex:none}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:18px 0}.stat{padding:19px}.stat .slabel{font-size:9px;color:#8ca2bd;letter-spacing:1px;font-weight:900}.stat strong{display:block;font-size:24px;margin-top:7px;letter-spacing:-.8px}.stat .symbol{float:right;width:35px;height:35px;border:1px solid #31516e;background:#18324b;border-radius:11px;display:grid;place-items:center;color:#75d8ff}.section-card{padding:24px;margin-top:17px}.section-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px}.section-head h2{font-size:15px;margin:0}.section-head span{font-size:10px;color:var(--muted)}.order{padding:17px;border:1px solid #203750;border-radius:15px;background:#0b1421;margin:10px 0}.order-top{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}.order-id{font-size:11px;font-weight:900;overflow-wrap:anywhere}.status{padding:6px 10px;border-radius:20px;font-size:9px;font-weight:900;letter-spacing:.7px;text-transform:uppercase}.status.paid{background:#103b31;color:#66e5b2;border:1px solid #1b6b55}.status.pending{background:#493819;color:#ffd27b;border:1px solid #75551e}.status.failed{background:#491f2a;color:#ff9aa6;border:1px solid #713444}.order-items{color:#b1c3d8;font-size:11px;line-height:1.8;margin:12px 0}.order-foot{display:flex;justify-content:space-between;align-items:center;border-top:1px solid #1d3046;padding-top:12px;color:#8198b4;font-size:10px}.order-foot strong{color:#f0f7ff;font-size:14px}.empty{padding:32px;text-align:center;color:#91a6c0;font-size:12px;border:1px dashed #2a4563;border-radius:15px}.balance-card{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:26px;background:radial-gradient(circle at 85% 0,#137c9a55,transparent 42%),linear-gradient(120deg,#10243d,#0b1423)}.balance-card strong{display:block;font-size:38px;margin-top:8px;color:#8be8ff}.muted{color:var(--muted);font-size:11px}.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);padding:13px 18px;background:#12253a;border:1px solid #2c5579;border-radius:12px;color:#eaf7ff;font-size:12px;z-index:20;box-shadow:var(--shadow)}
+@keyframes float{0%,100%{transform:translateY(0) rotate(-7deg)}50%{transform:translateY(-12px) rotate(-4deg)}}@media(max-width:900px){.login-shell{grid-template-columns:1fr}.login-shell:after{inset:48% 0 0}.login-right{padding:35px 20px 45px}.logo-orbit{width:150px;height:150px;border-radius:28px}.logo-orbit img{width:80px;height:80px}.benefits{margin-top:38px;gap:12px}.dashboard{grid-template-columns:1fr}.sidebar{position:static;display:flex;align-items:center;gap:5px;overflow:auto;padding:10px}.profile,.nav-label{display:none}.side-link{white-space:nowrap;width:auto;margin:0}.stats{grid-template-columns:repeat(2,1fr)}}@media(max-width:560px){.topbar{height:66px;padding:0 16px}.wrap{width:calc(100% - 24px);margin:18px auto 40px}.login-left{padding:38px 24px}.login-left h1{font-size:36px}.login-right{padding:30px 15px}.stats{gap:9px}.stat{padding:14px}.stat strong{font-size:20px}.welcome{padding:22px;align-items:flex-start}.welcome h1{font-size:25px}.welcome .avatar{width:48px;height:48px}.section-card{padding:16px}.balance-card{align-items:flex-start;flex-direction:column}.top-actions .btn{padding:10px 12px}}
+</style></head>
+<body>
+<header class="topbar"><a class="brand" href="/"><img src="/logo.webp" alt="ULTRA UP"><span>ULTRA UP <span>STORE</span></span></a><div class="top-actions"><a class="btn ghost" href="/">BACK TO STORE</a></div></header>
+<main class="wrap">
+<section id="loginView" class="login-shell hidden"><div class="login-left"><div class="eyebrow">ULTRA UP / CUSTOMER PORTAL</div><div id="emailStep"><h1>Welcome<br>back.</h1><p class="lead">Sign in to your ULTRA account to manage your orders, track deliveries and access your store balance.</p><div class="form-area"><label class="label" for="loginEmail">EMAIL ADDRESS</label><input class="input" id="loginEmail" type="email" autocomplete="email" placeholder="name@example.com"><button class="btn wide" id="sendCodeBtn" onclick="requestCode()">CONTINUE <span style="font-size:17px;margin-left:8px">→</span></button><p class="hint">We will send a secure one-time verification code to your email. No password required.</p></div></div><div id="codeStep" class="hidden"><h1>Check your<br>inbox.</h1><p class="lead">A 6-digit one-time password has been sent to <b id="sentTo" style="color:#fff"></b>. Enter it below to securely access your account.</p><div class="form-area"><label class="label" for="loginCode">ONE-TIME PASSWORD</label><input class="input code-box" id="loginCode" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="000000"><button class="btn wide" id="verifyBtn" onclick="verifyCode()">VERIFY & OPEN DASHBOARD <span style="font-size:17px;margin-left:8px">→</span></button><button class="back-link" onclick="backToEmail()">← USE A DIFFERENT EMAIL</button><p class="hint">For your security, this code expires in 5 minutes.</p></div></div><div class="error" id="loginError" role="alert"></div></div><div class="login-right"><div class="logo-orbit"><img src="/logo.webp" alt="ULTRA UP STORE logo"></div><ul class="benefits"><li>Track every order in one place</li><li>Access your store balance</li><li>View payment and delivery status</li></ul></div></section>
+<section id="dashboardView" class="dashboard hidden"><aside class="sidebar"><div class="profile"><div class="avatar" id="sideAvatar">U</div><div><b id="sideEmail">Customer account</b><small>ULTRA UP MEMBER</small></div></div><div class="nav-label">ACCOUNT</div><button class="side-link active" data-tab="overview" onclick="showTab('overview')">▦ &nbsp; Dashboard</button><button class="side-link" data-tab="orders" onclick="showTab('orders')">◇ &nbsp; My Orders</button><div class="nav-label">BILLING</div><button class="side-link" data-tab="balance" onclick="showTab('balance')">▤ &nbsp; Store Balance</button><div class="nav-label">STORE</div><a class="side-link" href="/#products" style="display:block">⌕ &nbsp; Browse Catalogue</a><button class="side-link" onclick="logout()">↪ &nbsp; Sign Out</button></aside><div class="main"><section class="card welcome"><div><div class="eyebrow">GREAT TO SEE YOU</div><h1>Welcome back</h1><p id="welcomeEmail">Your ULTRA UP account</p></div><div style="display:flex;align-items:center;gap:16px"><div class="avatar" id="mainAvatar">U</div><a href="/#products" class="btn">VIEW CATALOGUE</a></div></section><div id="overviewTab"><section class="stats"><article class="card stat"><span class="symbol">$</span><div class="slabel">TOTAL SPENT</div><strong id="spentStat">$0.00</strong></article><article class="card stat"><span class="symbol">◷</span><div class="slabel">MEMBER SINCE</div><strong id="memberStat" style="font-size:17px">—</strong></article><article class="card stat"><span class="symbol">▤</span><div class="slabel">TOTAL ORDERS</div><strong id="ordersStat">0</strong></article><article class="card stat"><span class="symbol">◇</span><div class="slabel">ACCOUNT BALANCE</div><strong id="balanceStat">$0.00</strong></article></section><section class="card section-card"><div class="section-head"><h2>LATEST ORDER</h2><button class="side-link" style="width:auto;margin:0" onclick="showTab('orders')">VIEW ALL →</button></div><div id="latestOrder"><div class="empty">Your completed purchases and active orders will appear here.</div></div></section><section class="card section-card"><div class="section-head"><h2>QUICK ACTIONS</h2><span>YOUR STORE SHORTCUTS</span></div><div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn ghost" href="/#products">BROWSE PRODUCTS</a><button class="btn ghost" onclick="showTab('balance')">VIEW BALANCE</button><button class="btn ghost" onclick="refreshDashboard(true)">REFRESH ACCOUNT</button></div></section></div><section id="ordersTab" class="card section-card hidden"><div class="section-head"><h2>ORDER HISTORY</h2><span id="orderCount">0 ORDERS</span></div><div id="ordersList"><div class="empty">Loading orders...</div></div></section><section id="balanceTab" class="card section-card hidden"><div class="section-head"><h2>STORE BALANCE</h2><span>ACCOUNT CREDIT</span></div><div class="balance-card card"><div><div class="eyebrow">AVAILABLE STORE BALANCE</div><strong id="balanceLarge">$0.00</strong><p class="muted">Your balance is managed securely by ULTRA UP STORE support.</p></div><div class="avatar" style="width:62px;height:62px;font-size:25px">$</div></div><p class="hint">Your available balance can be applied during checkout when you sign in with this email address.</p></section></div></section>
+</main><div id="toast" class="toast hidden"></div>
+<script>
+const $ = id => document.getElementById(id);
+let customerData = null;
+let toastTimer = null;
+const isDashboard = location.pathname.includes('/customer/dashboard');
+
+function notify(message) {
+  const el = $('toast');
+  el.textContent = message;
+  el.classList.remove('hidden');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.add('hidden'), 3200);
+}
+
+function showError(message) {
+  $('loginError').textContent = message || '';
+}
+
+async function api(url, options = {}) {
+  const r = await fetch(url, {
+    ...options,
+    headers: { 'Content-Type': 'application/json', ...(options.headers || {}) }
+  });
+  const d = await r.json().catch(() => ({ error: 'Unexpected server response.' }));
+  if (!r.ok) throw new Error(d.error || 'Request failed.');
+  return d;
+}
+
+function showLogin() {
+  $('loginView').classList.remove('hidden');
+  $('dashboardView').classList.add('hidden');
+}
+
+function showDashboard() {
+  $('dashboardView').classList.remove('hidden');
+  $('loginView').classList.add('hidden');
+}
+
+async function requestCode() {
+  const email = $('loginEmail').value.trim().toLowerCase();
+  showError('');
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    showError('Enter a valid email address.');
+    return;
+  }
+  const b = $('sendCodeBtn');
+  b.disabled = true;
+  b.textContent = 'SENDING CODE...';
+  try {
+    await api('/api/customer/request-code', {
+      method: 'POST',
+      body: JSON.stringify({ email })
+    });
+    $('sentTo').textContent = email;
+    $('emailStep').classList.add('hidden');
+    $('codeStep').classList.remove('hidden');
+    $('loginCode').value = '';
+    $('loginCode').focus();
+  } catch (e) {
+    showError(e.message);
+  } finally {
+    b.disabled = false;
+    b.innerHTML = 'CONTINUE <span style="font-size:17px;margin-left:8px">→</span>';
+  }
+}
+
+function backToEmail() {
+  $('codeStep').classList.add('hidden');
+  $('emailStep').classList.remove('hidden');
+  showError('');
+}
+
+async function verifyCode() {
+  const email = $('loginEmail').value.trim().toLowerCase();
+  const code = $('loginCode').value.trim();
+  showError('');
+  if (!/^\d{6}$/.test(code)) {
+    showError('Enter the 6-digit code from your email.');
+    return;
+  }
+  const b = $('verifyBtn');
+  b.disabled = true;
+  b.textContent = 'VERIFYING...';
+  try {
+    await api('/api/customer/verify-code', {
+      method: 'POST',
+      body: JSON.stringify({ email, code })
+    });
+    location.replace('/customer/dashboard');
+  } catch (e) {
+    showError(e.message);
+  } finally {
+    b.disabled = false;
+    b.innerHTML = 'VERIFY & OPEN DASHBOARD <span style="font-size:17px;margin-left:8px">→</span>';
+  }
+}
+
+function money(n) {
+  return '$' + Number(n || 0).toFixed(2);
+}
+
+function date(v) {
+  return v
+    ? new Date(v).toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' })
+    : '—';
+}
+
+function escapeHtml(v) {
+  return String(v ?? '').replace(/[&<>"']/g, c => ({
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+  }[c]));
+}
+
+function orderCard(o) {
+  const state = String(o.status || 'pending').toLowerCase();
+  const cls = state === 'paid' ? 'paid' : state.includes('fail') ? 'failed' : 'pending';
+  const names = (o.items || [])
+    .map(i => `${escapeHtml(i.name || 'Item')} × ${Number(i.qty) || 1}`)
+    .join('<br>') || 'Digital product order';
+  return `<article class="order">
+    <div class="order-top">
+      <div class="order-id">ORDER #${escapeHtml(o.id)}</div>
+      <span class="status ${cls}">${escapeHtml(state.replaceAll('_', ' '))}</span>
+    </div>
+    <div class="order-items">${names}</div>
+    <div class="order-foot">
+      <span>${date(o.createdAt)} · ${escapeHtml(o.paymentMethod || 'Litecoin')}</span>
+      <strong>${money(o.totalUsd)}</strong>
+    </div>
+  </article>`;
+}
+
+async function refreshDashboard(showToast = false) {
+  try {
+    const d = await api('/api/customer/orders');
+    customerData = d;
+    const initial = (d.email || 'U').charAt(0).toUpperCase();
+    $('sideAvatar').textContent = initial;
+    $('mainAvatar').textContent = initial;
+    $('sideEmail').textContent = d.email;
+    $('welcomeEmail').textContent = d.email;
+    $('spentStat').textContent = money(d.spentUsd);
+    $('memberStat').textContent = date(d.memberSince);
+    $('ordersStat').textContent = d.totalOrders;
+    $('balanceStat').textContent = money(d.balanceUsd);
+    $('balanceLarge').textContent = money(d.balanceUsd);
+    $('orderCount').textContent = `${d.totalOrders} ORDERS`;
+    $('latestOrder').innerHTML = d.orders.length
+      ? orderCard(d.orders[0])
+      : '<div class="empty">No orders yet. Your first purchase will show up here.</div>';
+    $('ordersList').innerHTML = d.orders.length
+      ? d.orders.map(orderCard).join('')
+      : '<div class="empty">No orders yet. Browse the catalogue to make your first purchase.</div>';
+    if (showToast) notify('Account refreshed.');
+  } catch (e) {
+    if (isDashboard) location.replace('/customer/login');
+    else showLogin();
+  }
+}
+
+function showTab(name) {
+  ['overview', 'orders', 'balance'].forEach(x => $(x + 'Tab').classList.toggle('hidden', x !== name));
+  document.querySelectorAll('.side-link[data-tab]').forEach(x => x.classList.toggle('active', x.dataset.tab === name));
+}
+
+async function logout() {
+  try {
+    await fetch('/api/customer/logout', { method: 'POST' });
+  } finally {
+    location.replace('/customer/login');
+  }
+}
+
+(async () => {
+  if (isDashboard) {
+    showDashboard();
+    await refreshDashboard(false);
+  } else {
+    try {
+      const r = await fetch('/api/customer/me');
+      if (r.ok) {
+        location.replace('/customer/dashboard');
+        return;
+      }
+    } catch {}
+    showLogin();
+  }
+})();
+
+$('loginCode').addEventListener('input', e => {
+  e.target.value = e.target.value.replace(/\D/g, '').slice(0, 6);
+  if (e.target.value.length === 6) verifyCode();
+});
+$('loginEmail').addEventListener('keydown', e => {
+  if (e.key === 'Enter') requestCode();
+});
+$('loginCode').addEventListener('keydown', e => {
+  if (e.key === 'Enter') verifyCode();
+});
+</script>
+</body>
+</html>

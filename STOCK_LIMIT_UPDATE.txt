@@ -1,0 +1,26 @@
+ULTRA UP STORE - Stock purchase limit update
+
+Customer-facing changes:
+- Product details show the currently available stock count and maximum purchasable quantity.
+- Add to Cart cannot increase a product quantity beyond its available stock.
+- The cart + control is disabled at the stock limit; the cart shows available stock per product.
+- Quantity is clamped to current stock if the local cart quantity is higher.
+- Buy Now remains a one-unit purchase.
+
+Server-side protection:
+- The order API validates requested quantity against available inventory.
+- Inventory lines reserved by pending orders are excluded from available stock.
+- Stock is checked again immediately before reservation, with no asynchronous gap before reserving lines.
+- When stock is insufficient, the API rejects checkout with HTTP 409 and an available-stock message.
+
+Install/update:
+1. Stop the running Node server.
+2. Extract this ZIP and replace the project files (keep your existing .env file; it is intentionally not included).
+3. Keep your existing data/store.json if it contains your live products/orders. The ZIP includes the uploaded project's store.json as a reference; do not overwrite newer live data with an older copy.
+4. Run npm install if needed, then npm start.
+
+LOGO / EMAIL / INVOICE NOTE
+- Keep the site logo file at public/logo.webp, or set the Admin > Settings logo URL to a direct image URL.
+- Set PUBLIC_URL to the public website origin (for example https://your-domain.com) in the server .env file. Do not use localhost for a live deployment.
+- The configured logo is now resolved to an absolute URL for order emails, customer login-code emails, restock/update emails, and the invoice page.
+- Product records, product images, product descriptions, and stock data were not changed by this logo/email/invoice patch.
