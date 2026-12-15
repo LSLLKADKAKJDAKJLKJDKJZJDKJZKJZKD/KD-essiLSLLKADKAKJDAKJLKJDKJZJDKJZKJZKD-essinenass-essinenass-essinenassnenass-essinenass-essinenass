@@ -1,28 +1,27 @@
-// ULTRA UP STORE configuration (kept directly in server.js; no .env required).
-// IMPORTANT: Keep this file private. Rotate credentials if this file is ever shared.
+// ULTRA UP STORE configuration (reads secrets from environment variables in production).
 Object.assign(process.env, {
-  PORT: '3000',
-  NODE_ENV: 'development',
-  PUBLIC_URL: 'https://ultraupstore.shop',
-  SESSION_SECRET: 'ultraup_super_secret_key_change_me_2026',
+  PORT: process.env.PORT || '3000',
+  NODE_ENV: process.env.NODE_ENV || 'production',
+  PUBLIC_URL: process.env.PUBLIC_URL || 'https://ultraupstore.shop',
+  SESSION_SECRET: process.env.SESSION_SECRET || 'CHANGE_THIS_LONG_RANDOM_SECRET_BEFORE_DEPLOY',
 
-  DISCORD_BOT_TOKEN: 'MTU3MzAwOTcyMjczNzY5Njc4OA.G0MSZg.EvSaW9BT-PoHcHthTMuounLgc3kzidpjU_pk38',
+  DISCORD_BOT_TOKEN: process.env.DISCORD_BOT_TOKEN || '',
   // Separate Discord servers for administrator and customer authentication.
-  ADMIN_GUILD_ID: '1525732058771750923',
-  CUSTOMER_GUILD_ID: '567489354931634196',
-  DISCORD_FEEDBACK_CHANNEL_ID: '1558920640541630624',
+  ADMIN_GUILD_ID: process.env.ADMIN_GUILD_ID || '1525732058771750923',
+  CUSTOMER_GUILD_ID: process.env.CUSTOMER_GUILD_ID || '567489354931634196',
+  DISCORD_FEEDBACK_CHANNEL_ID: process.env.DISCORD_FEEDBACK_CHANNEL_ID || '1558920640541630624',
   // Legacy default retained for existing support/integration features.
-  GUILD_ID: '1525732058771750923',
-  ADMIN_ROLE_ID: '1525733568939298957',
-  EXTRA_ADMIN_ROLE_IDS: '1581348336898670913',
+  GUILD_ID: process.env.GUILD_ID || '1525732058771750923',
+  ADMIN_ROLE_ID: process.env.ADMIN_ROLE_ID || '1525733568939298957',
+  EXTRA_ADMIN_ROLE_IDS: process.env.EXTRA_ADMIN_ROLE_IDS || '1581348336898670913',
 
-  LTC_WALLET_ADDRESS: 'LboQg7wzWTQMCH3qQkCwKbC5gjqhZEFRt4',
+  LTC_WALLET_ADDRESS: process.env.LTC_WALLET_ADDRESS || 'LboQg7wzWTQMCH3qQkCwKbC5gjqhZEFRt4',
 
-  RESEND_API_KEY: 're_EroHHhua_Q62Bx3naxeuSUZpJrgqcdnCC',
-  EMAIL_FROM: 'ULTRA UP STORE <onboarding@resend.dev>',
-  DISCORD_WEBHOOK_URL: 'https://discord.com/api/webhooks/1573369814129447065/vCGvcjK56uh1MpkuYKYmAXjuvvqH-HDpdlCfbA8j-t-ihh-xGAGDvGl1_nfInUC2P3QP',
+  RESEND_API_KEY: process.env.RESEND_API_KEY || '',
+  EMAIL_FROM: process.env.EMAIL_FROM || 'ULTRA UP STORE <onboarding@resend.dev>',
+  DISCORD_WEBHOOK_URL: process.env.DISCORD_WEBHOOK_URL || '',
 
-  DISCORD_SUPPORT_CATEGORY_ID: '1574150456920514672'
+  DISCORD_SUPPORT_CATEGORY_ID: process.env.DISCORD_SUPPORT_CATEGORY_ID || '1574150456920514672'
 });
 
 const express = require('express');
@@ -247,34 +246,65 @@ async function discordEmbedDM(userId, code, purpose = 'ADMIN') {
     throw new Error(channel.message || 'Could not open Discord DM. Enable DMs from server members.');
   }
 
-const publicBase = String(process.env.PUBLIC_URL || '').trim().replace(/\/+$/, '');
-const fallbackLogo = 'https://i.ibb.co/YBzH3brJ/logo.png';
-const logo = /^https?:\/\//i.test(publicBase) ? `${publicBase}/logo.png` : fallbackLogo;
+const logoPath = path.resolve(process.cwd(), 'public', 'logo.png');
 
-console.log('Using embed logo URL:', logo);
-
-const sent = await fetch(`https://discord.com/api/v10/channels/${channel.id}/messages`, {
-  method: 'POST',
-  headers: {
-    ...headers,
-    'Content-Type': 'application/json'
+const embedPayload = {
+  title: purpose === 'CUSTOMER' ? 'ULTRA STORE CUSTOMER VERIFICATION' : 'ULTRA STORE ADMIN VERIFICATION',
+  description:
+    `Your one-time ${purpose === 'CUSTOMER' ? 'customer' : 'administrator'} verification code is:\n\n**${code}**\n\n` +
+    `This code expires in **5 minutes**. Never share it with anyone.`,
+  color: 0x22c7d6,
+  footer: {
+    text: purpose === 'CUSTOMER' ? 'ULTRA STORE • Secure customer access' : 'ULTRA STORE • Private administrator access'
   },
-  body: JSON.stringify({
+  timestamp: new Date().toISOString()
+};
+
+let sent;
+
+if (fs.existsSync(logoPath)) {
+  const formData = new FormData();
+  const buffer = fs.readFileSync(logoPath);
+  formData.append('files[0]', new Blob([buffer], { type: 'image/png' }), 'logo.png');
+
+  formData.append('payload_json', JSON.stringify({
     embeds: [
       {
-        title: purpose === 'CUSTOMER' ? 'ULTRA STORE CUSTOMER VERIFICATION' : 'ULTRA STORE ADMIN VERIFICATION',
-        description:
-          `Your one-time ${purpose === 'CUSTOMER' ? 'customer' : 'administrator'} verification code is:\n\n**${code}**\n\n` +
-          `This code expires in **5 minutes**. Never share it with anyone.`,
-        color: 0x22c7d6,
-        thumbnail: { url: logo },
-        footer: { text: purpose === 'CUSTOMER' ? 'ULTRA STORE • Secure customer access' : 'ULTRA STORE • Private administrator access' },
-        timestamp: new Date().toISOString()
+        ...embedPayload,
+        thumbnail: { url: 'attachment://logo.png' }
       }
     ],
     allowed_mentions: { parse: [] }
-  })
-});
+  }));
+
+  const { 'Content-Type': _ignored, ...authHeaders } = headers;
+
+  sent = await fetch(`https://discord.com/api/v10/channels/${channel.id}/messages`, {
+    method: 'POST',
+    headers: authHeaders,
+    body: formData
+  });
+} else {
+  const publicBase = String(process.env.PUBLIC_URL || '').trim().replace(/\/+$/, '');
+  const logo = /^https?:\/\//i.test(publicBase) ? `${publicBase}/logo.png` : null;
+
+  sent = await fetch(`https://discord.com/api/v10/channels/${channel.id}/messages`, {
+    method: 'POST',
+    headers: {
+      ...headers,
+      'Content-Type': 'application/json'
+    },
+    body: JSON.stringify({
+      embeds: [
+        {
+          ...embedPayload,
+          ...(logo ? { thumbnail: { url: logo } } : {})
+        }
+      ],
+      allowed_mentions: { parse: [] }
+    })
+  });
+}
 
 const rawRes = await sent.text();
 console.log('Discord status:', sent.status, rawRes);
@@ -289,12 +319,10 @@ const AUTH_SESSION_TTL = 30 * 24 * 60 * 60 * 1000; // 30 days
 
 function admin(req,res,next) {
   if (!req.session.adminId || !req.session.adminUntil || req.session.adminUntil < Date.now()) {
-    // Clear only the admin login. Do not destroy a valid customer session.
     delete req.session.adminId;
     delete req.session.adminUntil;
     return res.status(401).json({error:'Admin session expired. Please sign in again.'});
   }
-  // Sliding expiry: keep the admin signed in while actively using the panel.
   req.session.adminUntil = Date.now() + AUTH_SESSION_TTL;
   if (req.session.cookie) req.session.cookie.maxAge = AUTH_SESSION_TTL;
   next();
@@ -304,7 +332,6 @@ function getActiveCustomerDiscordId(req) {
   const id = req.session?.customerDiscordId;
   if (!validDiscordId(id)) return null;
 
-  // Backward compatibility for customer sessions created before this update.
   if (!req.session.customerUntil) req.session.customerUntil = Date.now() + AUTH_SESSION_TTL;
   if (req.session.customerUntil < Date.now()) {
     delete req.session.customerDiscordId;
@@ -313,7 +340,6 @@ function getActiveCustomerDiscordId(req) {
     return null;
   }
 
-  // Sliding expiry: active customers stay signed in.
   req.session.customerUntil = Date.now() + AUTH_SESSION_TTL;
   if (req.session.cookie) req.session.cookie.maxAge = AUTH_SESSION_TTL;
   return String(id);
@@ -488,9 +514,6 @@ async function checkPayments() {
 setInterval(checkPayments, 30000).unref();
 setTimeout(checkPayments, 8000).unref();
 
-
-// ULTRA live support: web tickets are mirrored to private Discord channels.
-// Requires DISCORD_BOT_TOKEN, GUILD_ID and DISCORD_SUPPORT_CATEGORY_ID.
 const supportPollBusy = new Set();
 async function discordSupportRequest(method, endpoint, body) {
   const token=String(process.env.DISCORD_BOT_TOKEN||'').trim();
@@ -519,8 +542,6 @@ async function getDiscordProfile(userId) {
   };
 }
 
-// Import feedback written by real members in the configured Discord channel.
-// This is READ-ONLY: the bot never posts a message to the feedback channel.
 const feedbackSyncState = { running: false, lastSyncAt: 0, lastError: '' };
 async function syncDiscordFeedback() {
   if (feedbackSyncState.running) return { imported: 0, skipped: true };
@@ -544,7 +565,6 @@ async function syncDiscordFeedback() {
       : '?limit=100';
     const messages = await discordSupportRequest('GET', `/channels/${channelId}/messages${query}`);
 
-    // Discord's history endpoint may return newest-first; sort by snowflake before saving.
     const ordered = [...messages].sort((a, b) =>
       BigInt(a.id) < BigInt(b.id) ? -1 : BigInt(a.id) > BigInt(b.id) ? 1 : 0
     );
@@ -556,7 +576,6 @@ async function syncDiscordFeedback() {
       if (!message?.id) continue;
       if (!newestSeen || BigInt(message.id) > BigInt(newestSeen)) newestSeen = String(message.id);
 
-      // Only actual human-authored Discord messages count. Ignore bots and webhooks.
       if (message.author?.bot || message.webhook_id || !message.author?.id) continue;
       if (known.has(String(message.id))) continue;
 
@@ -610,19 +629,15 @@ async function syncDiscordFeedback() {
   }
 }
 
-// Run once on startup, then periodically. The website reads these saved vouches;
-// the bot does not send or repost anything into Discord.
 setTimeout(() => syncDiscordFeedback().catch(() => {}), 12000).unref();
 setInterval(() => syncDiscordFeedback().catch(() => {}), 30000).unref();
 
 function ticketByPublicId(id){return db.supportTickets.find(t=>t.publicId===id && t.closed!==true);}
 async function closeSupportTicket(ticket, reason='closed'){
   if(!ticket || ticket.closed) return;
-  // Delete the Discord ticket channel so the server-side conversation is closed too.
   if(ticket.channelId){
     try{ await discordSupportRequest('DELETE',`/channels/${ticket.channelId}`); }
     catch(err){
-      // A channel already deleted manually is also considered closed.
       if(!/Unknown Channel|404/i.test(err.message)) throw err;
     }
   }
@@ -642,15 +657,12 @@ async function pollSupportTicket(ticket){
     for(const m of sorted){
       if(known.has(m.id)) continue;
       known.add(m.id);
-      // A support agent can close a private ticket by sending !close in its Discord channel.
-      // Website-relayed customer messages are excluded from this command check.
       const rawContent=String(m.content||'').trim();
       const fromWebsite=rawContent.includes('(website)') || rawContent.includes('ULTRA website support');
       if(!fromWebsite && !m.author?.bot && /^!close$/i.test(rawContent)){
         await closeSupportTicket(ticket, 'closed from Discord');
         return;
       }
-      // Only relay Discord replies, not the initial system context or website-relayed messages.
       if(m.author?.bot && m.author?.id===ticket.botUserId) continue;
       if(m.author?.id===ticket.botUserId || fromWebsite) continue;
       const content=rawContent;
@@ -674,12 +686,7 @@ app.post('/api/support/start',rateLimit({windowMs:10*60*1000,limit:5}),async(req
     const guildId=String(process.env.GUILD_ID||'').trim(), categoryId=String(process.env.DISCORD_SUPPORT_CATEGORY_ID||'').trim();
     if(!validDiscordId(guildId)||!validDiscordId(categoryId)) return res.status(503).json({error:'Support is not configured yet.'});
     const seq=(db.supportTickets||[]).length+1;
-    // A Discord category ID must be a channel ID, not the server (guild) ID.
-    // If the setting accidentally contains the guild ID, create the ticket
-    // in the server's channel list instead of failing with Discord error 50035.
     const channelPayload={name:`support-${String(seq).padStart(3,'0')}`,type:0,topic:`ULTRA website support • ${name} • ${topic}`};
-    // Only attach a parent when the configured ID is confirmed to be a
-    // category channel in this guild. A stale/wrong ID must not block support.
     if(categoryId!==guildId){
       try{
         const category=await discordSupportRequest('GET',`/channels/${categoryId}`);
@@ -709,7 +716,6 @@ app.post('/api/support/:ticketId/messages',rateLimit({windowMs:60*1000,limit:20}
   try{await discordSupportRequest('POST',`/channels/${t.channelId}/messages`,{content:`**${t.name} (website)**\\n${content}`});t.messages.push({id:crypto.randomUUID(),from:'customer',name:t.name,content,at:Date.now()});t.updatedAt=Date.now();saveDB();res.json({ok:true});}
   catch(e){res.status(502).json({error:'Message could not be sent.'});}
 });
-
 
 app.post('/api/support/:ticketId/close',rateLimit({windowMs:60*1000,limit:5}),async(req,res)=>{
   const t=ticketByPublicId(req.params.ticketId);if(!t)return res.status(404).json({error:'Support chat not found or already closed.'});
@@ -759,10 +765,9 @@ app.post('/api/orders', rateLimit({windowMs:10*60*1000,limit:12}), async(req,res
     }
     const dueUsd=Number(Math.max(0,grossUsd-creditUsedUsd).toFixed(2));
     const address=String(process.env.LTC_WALLET_ADDRESS||'').trim();
-    if(dueUsd>0&&!address) return res.status(503).json({error:'LTC payments are not configured yet. Store owner must add LTC_WALLET_ADDRESS to .env.'});
+    if(dueUsd>0&&!address) return res.status(503).json({error:'LTC payments are not configured yet. Store owner must add LTC_WALLET_ADDRESS to environment variables.'});
     let rate=0,sats=0;
     if(dueUsd>0){rate=await getLtcUsd();sats=Math.ceil((dueUsd/rate)*1e8);const active=db.orders.filter(o=>o.status==='awaiting_payment'&&o.expiresAt>Date.now()).map(o=>o.amountSats);while(active.includes(sats))sats++;}
-    // Recheck immediately before reserving; no await occurs between this check and reservation.
     for(const entry of products){if(entry.tracked && availableInventory(entry.p).length<entry.qty)return res.status(409).json({error:`Stock changed while checking out ${entry.p.name}. Please try again.`});}
     const id='UUS-'+crypto.randomBytes(6).toString('hex').toUpperCase();
     const accessToken=crypto.randomBytes(24).toString('hex');
@@ -788,12 +793,7 @@ app.get('/api/orders/:id', (req,res)=>{
   const result={id:o.id,email:o.email||'',discordId:o.discordId||null,status:o.status,amountLtc:o.amountLtc,address:o.address,paymentMethod:o.paymentMethod||'Litecoin (LTC)',creditUsedUsd:o.creditUsedUsd||0,dueUsd:o.dueUsd??o.totalUsd,expiresAt:o.expiresAt,txid:o.txid||null,delivery:o.status==='paid'?o.delivery:null,notifications:o.notifications||{email:'unknown',discord:o.discordId?'unknown':'not_provided'}};
   res.json(result);
 });
-// ==========================================
-// ADMIN ACCESS CONFIGURATION
-// ==========================================
 
-// Check membership through Discord REST API. No discord.js client is required.
-// Membership alone is sufficient; no role check is performed.
 async function canAccessGuild(id, configuredGuildId, accessLabel) {
   const guildId = String(configuredGuildId || '').trim();
   const botToken = String(process.env.DISCORD_BOT_TOKEN || '').trim();
@@ -802,17 +802,16 @@ async function canAccessGuild(id, configuredGuildId, accessLabel) {
   if (!validDiscordId(id)) return false;
   if (!validDiscordId(guildId)) {
     console.error(`[${accessLabel}] Guild ID is missing or invalid:`, guildId || '(empty)');
-    throw new Error(`${serverName} server ID is missing or invalid in server.js.`);
+    throw new Error(`${serverName} server ID is missing or invalid.`);
   }
   if (!botToken) {
     console.error(`[${accessLabel}] DISCORD_BOT_TOKEN is missing.`);
-    throw new Error('Discord bot is not configured.');
+    throw new Error('Discord bot token is missing in environment variables.');
   }
 
   const headers = { Authorization: `Bot ${botToken}` };
   const options = { headers, signal: AbortSignal.timeout(10000) };
 
-  // First confirm that the bot itself can see the configured guild.
   const guildResponse = await fetch(
     `https://discord.com/api/v10/guilds/${guildId}`,
     options
@@ -823,12 +822,11 @@ async function canAccessGuild(id, configuredGuildId, accessLabel) {
   if (!guildResponse.ok) {
     const detail = await guildResponse.text().catch(() => '');
     console.error(`[${accessLabel}] Guild lookup failed:`, guildResponse.status, detail.slice(0, 500));
-    if (guildResponse.status === 401) throw new Error('Discord bot token is invalid. Update DISCORD_BOT_TOKEN in server.js.');
+    if (guildResponse.status === 401) throw new Error('Discord bot token is invalid. Update DISCORD_BOT_TOKEN in environment variables.');
     if (guildResponse.status === 403) throw new Error(`The bot cannot access the ${serverName} server. Check its server access and permissions.`);
     throw new Error(`Could not access the ${serverName} Discord server (HTTP ${guildResponse.status}).`);
   }
 
-  // Then check whether this exact Discord user is a member of that guild.
   const memberResponse = await fetch(
     `https://discord.com/api/v10/guilds/${guildId}/members/${encodeURIComponent(id)}`,
     options
@@ -838,7 +836,7 @@ async function canAccessGuild(id, configuredGuildId, accessLabel) {
 
   const detail = await memberResponse.text().catch(() => '');
   console.error(`[${accessLabel}] Member lookup failed:`, memberResponse.status, detail.slice(0, 500));
-  if (memberResponse.status === 401) throw new Error('Discord bot token is invalid. Update DISCORD_BOT_TOKEN in server.js.');
+  if (memberResponse.status === 401) throw new Error('Discord bot token is invalid. Update DISCORD_BOT_TOKEN in environment variables.');
   if (memberResponse.status === 403) throw new Error(`The bot cannot check members in the ${serverName} server. Check its permissions and Discord configuration.`);
   throw new Error(`Could not verify ${serverName} server membership (HTTP ${memberResponse.status}).`);
 }
@@ -850,10 +848,6 @@ async function canAccessAdmin(id) {
 async function canAccessCustomer(id) {
   return canAccessGuild(id, process.env.CUSTOMER_GUILD_ID, 'CUSTOMER ACCESS');
 }
-
-// ==========================================
-// ADMIN REQUEST VERIFICATION CODE
-// ==========================================
 
 app.post('/api/admin/request-code',
   rateLimit({ windowMs: 15 * 60 * 1000, limit: 8 }),
@@ -873,7 +867,6 @@ app.post('/api/admin/request-code',
       });
     }
 
-    // Guild membership instead of Admin Role
     let isMember;
     try {
       isMember = await canAccessAdmin(id);
@@ -915,11 +908,6 @@ app.post('/api/admin/request-code',
   }
 );
 
-
-// ==========================================
-// ADMIN VERIFY VERIFICATION CODE
-// ==========================================
-
 app.post('/api/admin/verify-code', async (req, res) => {
 
   const id = String(req.body.discordId || '').trim();
@@ -955,7 +943,6 @@ app.post('/api/admin/verify-code', async (req, res) => {
     });
   }
 
-  // Recheck server membership
   let isMember;
   try {
     isMember = await canAccessAdmin(id);
@@ -1055,9 +1042,6 @@ app.put('/api/admin/settings',admin,(req,res)=>{
   saveDB(); log('SETTINGS UPDATED','Branding / announcements / popup'); res.json({ok:true});
 });
 
-
-// Customer Discord ID OTP accounts and store-credit wallet.
-// Customer login requires membership in GUILD_ID and sends the OTP by Discord DM.
 const customerOtp = new Map();
 
 function findCustomer(email) {
@@ -1097,7 +1081,6 @@ app.post('/api/customer/request-code', rateLimit({ windowMs: 15 * 60 * 1000, lim
     return res.status(429).json({ error: 'Too many codes requested. Try again later.' });
   }
 
-  // Membership check only: customer accounts do not need an admin role.
   let isMember;
   try {
     isMember = await canAccessCustomer(discordId);
@@ -1146,7 +1129,6 @@ app.post('/api/customer/verify-code', rateLimit({ windowMs: 15 * 60 * 1000, limi
     return res.status(400).json({ error: 'Incorrect verification code.' });
   }
 
-  // Recheck membership at verification time so removed members cannot sign in.
   let isMember;
   try {
     isMember = await canAccessCustomer(discordId);
@@ -1171,7 +1153,6 @@ app.post('/api/customer/verify-code', rateLimit({ windowMs: 15 * 60 * 1000, limi
       avatarUrl:`https://cdn.discordapp.com/embed/avatars/${Number((BigInt(discordId) >> 22n) % 6n)}.png`};
   }
 
-  // Rotate the session ID after successful authentication.
   const adminSession = {
     adminId: req.session.adminId,
     adminUntil: req.session.adminUntil,
@@ -1287,8 +1268,6 @@ app.post('/api/vouches',rateLimit({windowMs:60*60*1000,limit:3}),(req,res)=>{
 });
 
 app.get('/api/admin/customers',admin,(req,res)=>{
-  // Discord ID is the primary customer identity. Email remains optional metadata
-  // for checkout receipts and legacy orders, never the customer login key.
   const byDiscord = new Map();
   const emailToDiscord = new Map();
 
