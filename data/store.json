@@ -10,20 +10,27 @@
       "category": "Nitro",
       "active": true,
       "createdAt": 1795283708162,
-      "updatedAt": 1795456200725,
+      "updatedAt": 1797337739702,
       "options": [],
-      "stockStatus": "in_stock",
-      "inventory": [
-        {
-          "id": "14a76055-4904-4f76-9e1a-a0e8f418b581",
-          "content": "https://th.bing.com/th/id/OIP.SiQuHDPMZBIVQb_a7-hTcgHaEK?r=0&o=7rm=3&rs=1&pid=ImgDetMain&o=7&rm=3",
-          "reservedBy": null
-        }
-      ],
+      "stockStatus": "out_of_stock",
+      "inventory": [],
       "inventoryEnabled": true
     }
   ],
   "updates": [
+    {
+      "id": "49d7685f-bbde-4294-9e87-9a7c0ea1e6dc",
+      "title": "New product added",
+      "product": "Discord Server Boost",
+      "type": "new",
+      "message": "Availability changed to out of stock.",
+      "price": 6,
+      "oldPrice": null,
+      "stock": "Out of stock",
+      "visible": true,
+      "createdAt": 1797337739702,
+      "auto": true
+    },
     {
       "id": "bde27c00-ae3c-445d-93dc-bab3243ab484",
       "title": "Product restocked",
@@ -39,6 +46,57 @@
     }
   ],
   "orders": [
+    {
+      "id": "UUS-19D0764342E3",
+      "accessHash": "47e7bb85096e60a2b0ee17fd56322d92395b2c5642b98eb4305c63de34f2871d",
+      "email": "luxurydis01@gmail.com",
+      "discordId": "1481608107900670044",
+      "customerDiscordId": "1481608107900670044",
+      "notifications": {
+        "email": "failed",
+        "discord": "sent",
+        "emailError": "Email provider returned 401: API key is invalid"
+      },
+      "couponCode": null,
+      "subtotalUsd": 6,
+      "discountUsd": 0,
+      "creditUsedUsd": 6,
+      "grossUsd": 6,
+      "items": [
+        {
+          "productId": "b3d791a5-dd38-4ecf-8a20-be51fdbcb70a",
+          "name": "Discord Server Boost",
+          "optionName": "",
+          "optionIndex": -1,
+          "deliveryContent": "",
+          "inventoryItems": [
+            {
+              "id": "14a76055-4904-4f76-9e1a-a0e8f418b581",
+              "content": "https://th.bing.com/th/id/OIP.SiQuHDPMZBIVQb_a7-hTcgHaEK?r=0&o=7rm=3&rs=1&pid=ImgDetMain&o=7&rm=3"
+            }
+          ],
+          "qty": 1,
+          "unitUsd": 6
+        }
+      ],
+      "totalUsd": 6,
+      "dueUsd": 0,
+      "ltcUsd": 0,
+      "amountSats": 0,
+      "amountLtc": "0.00000000",
+      "address": "",
+      "paymentMethod": "Store Balance",
+      "status": "paid",
+      "createdAt": 1797337678544,
+      "expiresAt": 1797339478544,
+      "confirmedAt": 1797337678544,
+      "delivery": [
+        {
+          "name": "Discord Server Boost",
+          "content": "https://th.bing.com/th/id/OIP.SiQuHDPMZBIVQb_a7-hTcgHaEK?r=0&o=7rm=3&rs=1&pid=ImgDetMain&o=7&rm=3"
+        }
+      ]
+    },
     {
       "id": "UUS-C8678E8DD119",
       "accessHash": "994a710452fe876d421b7dcb3124ea9c60a15b46f86575205e154da6f3a0ff10",
@@ -272,10 +330,544 @@
       "balanceUsd": 9.97,
       "createdAt": 1795365645008,
       "updatedAt": 1795365920395
+    },
+    {
+      "discordId": "1481608107900670044",
+      "email": "luxurydis01@gmail.com",
+      "balanceUsd": 494,
+      "createdAt": 1797337332358,
+      "updatedAt": 1797337633980
     }
   ],
-  "vouches": [],
+  "vouches": [
+    {
+      "id": "76a33529-ef34-496b-8cec-2cd2a2c9cb69",
+      "name": "! Niight_Owl",
+      "message": "افضل سيرفر شفته في حياتي يعاملوك بحترام و يحترمو راييك و كل حاجة",
+      "rating": null,
+      "visible": true,
+      "createdAt": 1797337233507,
+      "source": "discord",
+      "discordMessageId": "1582371788846010480",
+      "discordUserId": "1478744666219483207",
+      "avatarUrl": "https://cdn.discordapp.com/avatars/1478744666219483207/bd2afb28fb59db3a7ad36eff7ccad78d.png?size=96",
+      "discordUrl": "https://discord.com/channels/567489354931634196/1558920640541630624/1582371788846010480"
+    },
+    {
+      "id": "2520638a-2c8f-4502-9e8c-3c0a8b3c6e01",
+      "name": "𝑺𝒏𝒐𝒘𝒚",
+      "message": "احسن سرفر",
+      "rating": null,
+      "visible": true,
+      "createdAt": 1797332861448,
+      "source": "discord",
+      "discordMessageId": "1582353451101196289",
+      "discordUserId": "1297261891097198624",
+      "avatarUrl": "https://cdn.discordapp.com/avatars/1297261891097198624/50429d157e57ede63204dc8ee88f86ba.png?size=96",
+      "discordUrl": "https://discord.com/channels/567489354931634196/1558920640541630624/1582353451101196289"
+    },
+    {
+      "id": "a7309dc4-6ac4-4afa-99dd-b6ba47ffcf7a",
+      "name": "乡HR๛ICE",
+      "message": "عينو الله يعينو <@644813967545597974> ❤️",
+      "rating": null,
+      "visible": true,
+      "createdAt": 1797294354697,
+      "source": "discord",
+      "discordMessageId": "1582191942081716418",
+      "discordUserId": "1567615598194720930",
+      "avatarUrl": "https://cdn.discordapp.com/avatars/1567615598194720930/50c6058600fee8ea092d5c6aaa1e8b84.png?size=96",
+      "discordUrl": "https://discord.com/channels/567489354931634196/1558920640541630624/1582191942081716418"
+    },
+    {
+      "id": "b1e66624-ce78-47f1-91ac-4e774f6e5df9",
+      "name": "ᴬᵖʰ اذكر ربك",
+      "message": "ثقه 10/10",
+      "rating": null,
+      "visible": true,
+      "createdAt": 1797288533044,
+      "source": "discord",
+      "discordMessageId": "1582167524299116868",
+      "discordUserId": "1348954028440162366",
+      "avatarUrl": "https://cdn.discordapp.com/avatars/1348954028440162366/1b24837702c6ceb33861b2dd2de59c86.png?size=96",
+      "discordUrl": "https://discord.com/channels/567489354931634196/1558920640541630624/1582167524299116868"
+    },
+    {
+      "id": "e271350a-5d22-4e32-8e06-35f34907033f",
+      "name": "Sn SXZ",
+      "message": "يعطيكم العافيه مصداقيه 100% \n<@644813967545597974>",
+      "rating": null,
+      "visible": true,
+      "createdAt": 1797288139885,
+      "source": "discord",
+      "discordMessageId": "1582165875270754306",
+      "discordUserId": "1274671151670628417",
+      "avatarUrl": "https://cdn.discordapp.com/avatars/1274671151670628417/a685361b9f9e83ce6a7dcf4058fdfe65.png?size=96",
+      "discordUrl": "https://discord.com/channels/567489354931634196/1558920640541630624/1582165875270754306"
+    },
+    {
+      "id": "2813248e-364c-4729-a9c0-dea5decd31b3",
+      "name": "Munich 𝓚𝓮𝓷𝓷𝔂",
+      "message": "<@644813967545597974> أسلوب رائع ربي يحفظك و يوفقك",
+      "rating": null,
+      "visible": true,
+      "createdAt": 1797287461477,
+      "source": "discord",
+      "discordMessageId": "1582163029821227100",
+      "discordUserId": "1249039656863924241",
+      "avatarUrl": "https://cdn.discordapp.com/avatars/1249039656863924241/8174ff49d8e1abffa04204a33aa0a39d.png?size=96",
+      "discordUrl": "https://discord.com/channels/567489354931634196/1558920640541630624/1582163029821227100"
+    },
+    {
+      "id": "317cedc6-c6cd-45f0-b83a-9fe027e677be",
+      "name": "ᴹᶜ 𝕂𝕙𝕒𝕝𝕖𝕕",
+      "message": "<@644813967545597974>اسطووررههع",
+      "rating": null,
+      "visible": true,
+      "createdAt": 1797279315154,
+      "source": "discord",
+      "discordMessageId": "1582128861666349131",
+      "discordUserId": "996996218758643772",
+      "avatarUrl": "https://cdn.discordapp.com/avatars/996996218758643772/ce85e93b838ceadf584486a7388b39e8.png?size=96",
+      "discordUrl": "https://discord.com/channels/567489354931634196/1558920640541630624/1582128861666349131"
+    },
+    {
+      "id": "74077434-1e1a-4f5a-8c17-ef7dfe80cbd7",
+      "name": "HV ζ͜͡-͟͟𓆩TOMOL𓆪",
+      "message": "احسن سرفر والله علي عظيم و سريع في رد خصوصا <@644813967545597974>",
+      "rating": null,
+      "visible": true,
+      "createdAt": 1797165670038,
+      "source": "discord",
+      "discordMessageId": "1581652199501594666",
+      "discordUserId": "1190428153596870736",
+      "avatarUrl": "https://cdn.discordapp.com/avatars/1190428153596870736/a0fbb8ff2aa3ffb257f2121499b29054.png?size=96",
+      "discordUrl": "https://discord.com/channels/567489354931634196/1558920640541630624/1581652199501594666"
+    },
+    {
+      "id": "b5a0f1c4-edda-499d-a63d-ea9ffb4c290f",
+      "name": "BFC Batman",
+      "message": "<@644813967545597974> ممتاز و سريع",
+      "rating": null,
+      "visible": true,
+      "createdAt": 1797164968052,
+      "source": "discord",
+      "discordMessageId": "1581649255159042180",
+      "discordUserId": "1511497412722688233",
+      "avatarUrl": "https://cdn.discordapp.com/avatars/1511497412722688233/2eac27804d6f12efbf1099d9421ca0c5.png?size=96",
+      "discordUrl": "https://discord.com/channels/567489354931634196/1558920640541630624/1581649255159042180"
+    },
+    {
+      "id": "4df87901-1ef4-40b5-8be2-3b7e9d8e1c78",
+      "orderId": "UUS-19D0764342E3",
+      "email": "luxurydis01@gmail.com",
+      "name": "Customer",
+      "rating": 5,
+      "message": "افضل سيرفر شفته في حياتي يعاملوك بحترام و يحترمو راييك و كل حاجة",
+      "visible": true,
+      "createdAt": 1797337695595
+    }
+  ],
   "webhookLogs": [
+    {
+      "id": "6014962c-e1a4-471c-98eb-e87afbfce864",
+      "event": "HTTP_POST",
+      "detail": " returned 200",
+      "status": "success",
+      "at": 1797338755603,
+      "webhookStatus": "sent"
+    },
+    {
+      "id": "41c7ae6f-6533-4888-abd1-b4d270f25ea8",
+      "event": "CUSTOMER LOGIN",
+      "detail": "1481608107900670044",
+      "status": "info",
+      "at": 1797338755596,
+      "webhookStatus": "sent"
+    },
+    {
+      "id": "e402bbf2-876b-483a-9b0a-0e663ea4a983",
+      "event": "HTTP_POST",
+      "detail": " returned 200",
+      "status": "success",
+      "at": 1797338750666,
+      "webhookStatus": "sent"
+    },
+    {
+      "id": "e9c70466-8d3e-4c32-8329-118e2ce6ecaa",
+      "event": "HTTP_POST",
+      "detail": " returned 200",
+      "status": "success",
+      "at": 1797338746879,
+      "webhookStatus": "sent"
+    },
+    {
+      "id": "e62010fa-616b-4e99-99b8-7b76d8109cb7",
+      "event": "HTTP_POST",
+      "detail": " returned 200",
+      "status": "success",
+      "at": 1797338706383,
+      "webhookStatus": "sent"
+    },
+    {
+      "id": "75d1633d-1389-4a53-9595-47ffb23df2ae",
+      "event": "CUSTOMER LOGIN",
+      "detail": "1481608107900670044",
+      "status": "info",
+      "at": 1797338706377,
+      "webhookStatus": "sent"
+    },
+    {
+      "id": "7636c0df-1d58-43d3-89fa-789ddf7782ae",
+      "event": "HTTP_POST",
+      "detail": " returned 200",
+      "status": "success",
+      "at": 1797338701076,
+      "webhookStatus": "sent"
+    },
+    {
+      "id": "4cdecf4a-d4aa-4b6f-babc-f718e02b4f81",
+      "event": "HTTP_POST",
+      "detail": " returned 200",
+      "status": "success",
+      "at": 1797338697692,
+      "webhookStatus": "sent"
+    },
+    {
+      "id": "af940acf-b31a-4bde-8e5a-01f47f21abfd",
+      "event": "HTTP_POST",
+      "detail": " returned 200",
+      "status": "success",
+      "at": 1797338555198,
+      "webhookStatus": "sent"
+    },
+    {
+      "id": "44d4d1ed-ca63-4dc3-b643-11c67afd2acc",
+      "event": "CUSTOMER LOGIN",
+      "detail": "1481608107900670044",
+      "status": "info",
+      "at": 1797338555189,
+      "webhookStatus": "failed"
+    },
+    {
+      "id": "0910859e-8a35-42fc-abc6-ab1fb45365f2",
+      "event": "HTTP_POST",
+      "detail": " returned 200",
+      "status": "success",
+      "at": 1797338548270,
+      "webhookStatus": "sent"
+    },
+    {
+      "id": "3e223eb7-f864-499e-8b88-65d722bd1d5e",
+      "event": "HTTP_POST",
+      "detail": " returned 200",
+      "status": "success",
+      "at": 1797338542521,
+      "webhookStatus": "sent"
+    },
+    {
+      "id": "49a4ecbe-c154-4410-af94-7050558daf21",
+      "event": "HTTP_POST",
+      "detail": " returned 200",
+      "status": "success",
+      "at": 1797338424649,
+      "webhookStatus": "sent"
+    },
+    {
+      "id": "ecedccdb-63f0-4eb5-a8d6-0b70186463f2",
+      "event": "CUSTOMER LOGIN",
+      "detail": "1481608107900670044",
+      "status": "info",
+      "at": 1797338424640,
+      "webhookStatus": "sent"
+    },
+    {
+      "id": "31960fbc-219b-4c85-89e2-a847ff119a7a",
+      "event": "HTTP_POST",
+      "detail": " returned 200",
+      "status": "success",
+      "at": 1797338420015,
+      "webhookStatus": "sent"
+    },
+    {
+      "id": "a4e123d8-12d8-4fed-a768-78a0ac0d7f39",
+      "event": "HTTP_POST",
+      "detail": " returned 200",
+      "status": "success",
+      "at": 1797338157294,
+      "webhookStatus": "sent"
+    },
+    {
+      "id": "90040950-4f2b-4915-8123-e03b33a585da",
+      "event": "HTTP_POST",
+      "detail": " returned 200",
+      "status": "success",
+      "at": 1797338130173,
+      "webhookStatus": "sent"
+    },
+    {
+      "id": "7e0e192a-482f-44e1-9c1f-702e7c4cdf4c",
+      "event": "HTTP_POST",
+      "detail": " returned 200",
+      "status": "success",
+      "at": 1797338119236,
+      "webhookStatus": "sent"
+    },
+    {
+      "id": "b80d19a3-0d21-4cda-a8fb-2c058905f3dd",
+      "event": "HTTP_POST",
+      "detail": " returned 200",
+      "status": "success",
+      "at": 1797338025620,
+      "webhookStatus": "sent"
+    },
+    {
+      "id": "0ee6da0d-d427-4a5e-a5d9-6feaed1b6ce4",
+      "event": "HTTP_POST",
+      "detail": " returned 200",
+      "status": "success",
+      "at": 1797338003755,
+      "webhookStatus": "sent"
+    },
+    {
+      "id": "05946e65-9798-4c60-9b0b-e08af18925fd",
+      "event": "HTTP_POST",
+      "detail": " returned 200",
+      "status": "success",
+      "at": 1797337946063,
+      "webhookStatus": "sent"
+    },
+    {
+      "id": "dc105167-f25d-46b0-adf1-0f99d80bad19",
+      "event": "HTTP_PUT",
+      "detail": " returned 200",
+      "status": "success",
+      "at": 1797337739716,
+      "webhookStatus": "sent"
+    },
+    {
+      "id": "ec235233-9e8e-44e8-9b9c-e4c154552495",
+      "event": "PRODUCT UPDATED",
+      "detail": "Discord Server Boost",
+      "status": "info",
+      "at": 1797337739706,
+      "webhookStatus": "sent"
+    },
+    {
+      "id": "8527ee2f-460e-4bbb-a1bc-3dbf03fdb2ce",
+      "event": "ADMIN LOGIN",
+      "detail": "1481608107900670044",
+      "status": "info",
+      "at": 1797337727695,
+      "webhookStatus": "sent"
+    },
+    {
+      "id": "5f1a59e9-3889-41ad-9483-cbd2f6e8a3bb",
+      "event": "HTTP_POST",
+      "detail": " returned 200",
+      "status": "success",
+      "at": 1797337695608,
+      "webhookStatus": "sent"
+    },
+    {
+      "id": "e3efb70b-762c-4024-a55a-02c2364fc39a",
+      "event": "CUSTOMER VOUCH",
+      "detail": "luxurydis01@gmail.com rated 5/5",
+      "status": "info",
+      "at": 1797337695599,
+      "webhookStatus": "sent"
+    },
+    {
+      "id": "4b46de4a-806a-40bb-8311-5ef44df0be3d",
+      "event": "DISCORD_SENT",
+      "detail": "Order UUS-19D0764342E3; customer notification sent.",
+      "status": "success",
+      "at": 1797337679099,
+      "webhookStatus": "sent"
+    },
+    {
+      "id": "5074e813-1980-4c9b-9715-d612e83ba469",
+      "event": "EMAIL_FAILED",
+      "detail": "Order UUS-19D0764342E3; Email provider returned 401: API key is invalid",
+      "status": "error",
+      "at": 1797337678755,
+      "webhookStatus": "sent"
+    },
+    {
+      "id": "43c094fc-31ca-44df-92dd-13305688907c",
+      "event": "HTTP_POST",
+      "detail": " returned 200",
+      "status": "success",
+      "at": 1797337678563,
+      "webhookStatus": "sent"
+    },
+    {
+      "id": "7d16da31-4688-4600-a6f6-48876598d6c4",
+      "event": "ORDER CREATED",
+      "detail": "UUS-19D0764342E3 • luxurydis01@gmail.com • credit $6.00",
+      "status": "info",
+      "at": 1797337678550,
+      "webhookStatus": "sent"
+    },
+    {
+      "id": "dac4dc5b-24e8-4439-b0ca-7e8eb2f6bc92",
+      "event": "HTTP_POST",
+      "detail": " returned 200",
+      "status": "success",
+      "at": 1797337661110,
+      "webhookStatus": "sent"
+    },
+    {
+      "id": "9b63ebbb-97e3-4930-8a32-ae9ab9053c7e",
+      "event": "CUSTOMER LOGIN",
+      "detail": "1481608107900670044",
+      "status": "info",
+      "at": 1797337661102,
+      "webhookStatus": "sent"
+    },
+    {
+      "id": "cfebcf75-dd07-4469-b50f-6c336e7ffa26",
+      "event": "HTTP_POST",
+      "detail": " returned 200",
+      "status": "success",
+      "at": 1797337658762,
+      "webhookStatus": "sent"
+    },
+    {
+      "id": "6d54f8ed-c1b0-466b-8cf1-75a8dc47de3a",
+      "event": "HTTP_POST",
+      "detail": " returned 200",
+      "status": "success",
+      "at": 1797337642611,
+      "webhookStatus": "sent"
+    },
+    {
+      "id": "eabd2332-3b1f-4cb5-9d15-0f9970967512",
+      "event": "CUSTOMER LOGIN",
+      "detail": "1481608107900670044",
+      "status": "info",
+      "at": 1797337642605,
+      "webhookStatus": "sent"
+    },
+    {
+      "id": "a8f38850-48a5-47d6-80ba-9686f2fb0bff",
+      "event": "HTTP_POST",
+      "detail": " returned 200",
+      "status": "success",
+      "at": 1797337638086,
+      "webhookStatus": "sent"
+    },
+    {
+      "id": "e3e1a329-d00d-40e4-a411-cfeba9d65f16",
+      "event": "HTTP_POST",
+      "detail": " returned 200",
+      "status": "success",
+      "at": 1797337634111,
+      "webhookStatus": "sent"
+    },
+    {
+      "id": "09234438-71b5-471b-9eca-720a50f458e9",
+      "event": "CUSTOMER BALANCE CREDIT",
+      "detail": "Discord ID 1481608107900670044 +$500.00 — Admin wallet credit",
+      "status": "info",
+      "at": 1797337633986,
+      "webhookStatus": "sent"
+    },
+    {
+      "id": "fd8fa21b-4b2d-4a08-8795-80b109d15150",
+      "event": "ADMIN LOGIN",
+      "detail": "1481608107900670044",
+      "status": "info",
+      "at": 1797337354654,
+      "webhookStatus": "sent"
+    },
+    {
+      "id": "47a54ccd-9cbe-4096-a67d-22494f9ac9c0",
+      "event": "HTTP_POST",
+      "detail": " returned 200",
+      "status": "success",
+      "at": 1797337332376,
+      "webhookStatus": "sent"
+    },
+    {
+      "id": "510dff88-53aa-4d4f-87b4-d83ea802e05c",
+      "event": "CUSTOMER LOGIN",
+      "detail": "1481608107900670044",
+      "status": "info",
+      "at": 1797337332369,
+      "webhookStatus": "sent"
+    },
+    {
+      "id": "3406b74e-d991-402e-af39-5088dd185f81",
+      "event": "HTTP_POST",
+      "detail": " returned 200",
+      "status": "success",
+      "at": 1797337326293,
+      "webhookStatus": "sent"
+    },
+    {
+      "id": "04882257-de12-452d-83d4-3c574140d49f",
+      "event": "ADMIN LOGIN",
+      "detail": "1481608107900670044",
+      "status": "info",
+      "at": 1797337192140,
+      "webhookStatus": "sent"
+    },
+    {
+      "id": "45d21381-a390-4d4e-bc3f-965784c19095",
+      "event": "HTTP_POST",
+      "detail": " returned 200",
+      "status": "success",
+      "at": 1797337160802,
+      "webhookStatus": "sent"
+    },
+    {
+      "id": "e0a6beda-b277-4b31-bd5b-af6ee336b477",
+      "event": "HTTP_POST",
+      "detail": " returned 403",
+      "status": "error",
+      "at": 1797337152457,
+      "webhookStatus": "sent"
+    },
+    {
+      "id": "6416cf7a-db2e-432a-a33e-795e1c444922",
+      "event": "HTTP_POST",
+      "detail": " returned 403",
+      "status": "error",
+      "at": 1797337104761,
+      "webhookStatus": "sent"
+    },
+    {
+      "id": "68d9b0a4-4cc0-4af7-a52f-5700cc0a5915",
+      "event": "HTTP_POST",
+      "detail": " returned 400",
+      "status": "error",
+      "at": 1797336915016,
+      "webhookStatus": "sent"
+    },
+    {
+      "id": "dab3d5ae-55b7-470b-9815-34a4983ee44a",
+      "event": "HTTP_POST",
+      "detail": " returned 502",
+      "status": "error",
+      "at": 1797336111301,
+      "webhookStatus": "sent"
+    },
+    {
+      "id": "f0bfbe12-c427-4b81-921b-7e9db59c8498",
+      "event": "ADMIN LOGIN",
+      "detail": "1481608107900670044",
+      "status": "info",
+      "at": 1797336097925,
+      "webhookStatus": "sent"
+    },
+    {
+      "id": "a3ca06cf-415f-457d-98c4-08b021c64aec",
+      "event": "HTTP_POST",
+      "detail": " returned 200",
+      "status": "success",
+      "at": 1797146474375
+    },
     {
       "id": "53a9b8c9-e7a1-421c-b37f-e5add7d39fd1",
       "event": "HTTP_DELETE",
@@ -1180,11 +1772,132 @@
       "createdAt": 1795374923440
     }
   ],
-  "supportTickets": [],
+  "supportTickets": [
+    {
+      "id": "54381caf-ad53-4cd3-8e81-d40edc98b75d",
+      "publicId": "68051987045cb94f0de3e4aefb31d91296d385e2f2ec0328",
+      "channelId": "1582375651455803573",
+      "name": "!close",
+      "topic": "Product",
+      "createdAt": 1797338157015,
+      "updatedAt": 1797338161575,
+      "closed": true,
+      "messages": [
+        {
+          "id": "a51b73c3-2ce6-4b03-bffb-85901ea9cc1d",
+          "from": "customer",
+          "name": "!close",
+          "content": "!close",
+          "at": 1797338157288
+        },
+        {
+          "id": "1582375652261105849",
+          "from": "support",
+          "name": "JacK x Luruxy",
+          "content": "**ULTRA UP STORE Support**\nCustomer: !close\nTopic: Product\nTicket: 68051987045cb94f0de3e4aefb31d91296d385e2f2ec0328\n\n!close",
+          "at": 1797338154617
+        }
+      ],
+      "discordMessageIds": [
+        "1582375652261105849"
+      ],
+      "botUserId": null,
+      "closedAt": 1797338161575,
+      "closeReason": "closed from Discord"
+    },
+    {
+      "id": "597a3171-4dbe-44fc-b74d-9c60120bd575",
+      "publicId": "be55a7cd6449372e5c8c1bd9a3431939f630fe796ecb5a78",
+      "channelId": "1582375535403598004",
+      "name": "Jack CorleoneJack Corleone",
+      "topic": "Product",
+      "createdAt": 1797338129482,
+      "updatedAt": 1797338141466,
+      "closed": true,
+      "messages": [
+        {
+          "id": "7a65ae76-e988-46e2-85ea-5839fcdfce73",
+          "from": "customer",
+          "name": "Jack CorleoneJack Corleone",
+          "content": "Jack Corleone",
+          "at": 1797338130167
+        },
+        {
+          "id": "1582375537769324626",
+          "from": "support",
+          "name": "JacK x Luruxy",
+          "content": "**ULTRA UP STORE Support**\nCustomer: Jack CorleoneJack Corleone\nTopic: Product\nTicket: be55a7cd6449372e5c8c1bd9a3431939f630fe796ecb5a78\n\nJack Corleone",
+          "at": 1797338127320
+        }
+      ],
+      "discordMessageIds": [
+        "1582375537769324626"
+      ],
+      "botUserId": null,
+      "closedAt": 1797338141466,
+      "closeReason": "closed from Discord"
+    },
+    {
+      "id": "f98f41a4-3249-4510-b6cf-d3d7e44858e3",
+      "publicId": "83bf0a0f0026dd6f3c10995c5c819098d97eb7d810415173",
+      "channelId": "1582374765060952086",
+      "name": "test",
+      "topic": "Order",
+      "createdAt": 1797337945737,
+      "updatedAt": 1797338119227,
+      "closed": true,
+      "messages": [
+        {
+          "id": "c2928693-a484-4c7d-a8e2-6d8546f16f0c",
+          "from": "customer",
+          "name": "test",
+          "content": "test",
+          "at": 1797337946057
+        },
+        {
+          "id": "1582374766533415077",
+          "from": "support",
+          "name": "JacK x Luruxy",
+          "content": "**ULTRA UP STORE Support**\\nCustomer: test\\nTopic: Order\\nTicket: 83bf0a0f0026dd6f3c10995c5c819098d97eb7d810415173\\n\\ntest",
+          "at": 1797337943443
+        },
+        {
+          "id": "a0d5179e-a8cf-4a28-bda1-908c677df21f",
+          "from": "customer",
+          "name": "test",
+          "content": "test",
+          "at": 1797338003742
+        },
+        {
+          "id": "ba8b2137-3066-4516-8281-e662ea3a9e1a",
+          "from": "customer",
+          "name": "test",
+          "content": "test",
+          "at": 1797338025612
+        },
+        {
+          "id": "1582375148487708723",
+          "from": "support",
+          "name": "JacK x Luruxy",
+          "content": "hello",
+          "at": 1797338034508
+        }
+      ],
+      "discordMessageIds": [
+        "1582374766533415077",
+        "1582375008687366144",
+        "1582375100106145865",
+        "1582375148487708723"
+      ],
+      "botUserId": null,
+      "closedAt": 1797338119227,
+      "closeReason": "closed from website"
+    }
+  ],
   "settings": {
     "storeName": "ULTRA UP STORE",
-    "logoUrl": "/logo.webp",
-    "faviconUrl": "/logo.webp",
+    "logoUrl": "/logo.png",
+    "faviconUrl": "/logo.png",
     "accentColor": "#24d4df",
     "announcement": "",
     "announcementEnabled": true,
@@ -1193,6 +1906,96 @@
     "popupEnabled": true
   },
   "activity": [
+    {
+      "id": "fca1f34d-9d51-42d8-8060-bb52582337aa",
+      "action": "CUSTOMER LOGIN",
+      "detail": "1481608107900670044",
+      "at": 1797338755594
+    },
+    {
+      "id": "4cd44e2b-0f22-4670-b9de-dcc1a6f94650",
+      "action": "CUSTOMER LOGIN",
+      "detail": "1481608107900670044",
+      "at": 1797338706375
+    },
+    {
+      "id": "e3a4118c-7a77-4798-92a7-bc5be6d9a8e1",
+      "action": "CUSTOMER LOGIN",
+      "detail": "1481608107900670044",
+      "at": 1797338555187
+    },
+    {
+      "id": "0d4bb473-6989-4535-aa71-6861801dbf32",
+      "action": "CUSTOMER LOGIN",
+      "detail": "1481608107900670044",
+      "at": 1797338424637
+    },
+    {
+      "id": "549cbd09-0506-4009-a3f5-c8a554d665ca",
+      "action": "PRODUCT UPDATED",
+      "detail": "Discord Server Boost",
+      "at": 1797337739704
+    },
+    {
+      "id": "f22e04b2-1e6d-4ef0-8965-d72a7973d30a",
+      "action": "ADMIN LOGIN",
+      "detail": "1481608107900670044",
+      "at": 1797337727691
+    },
+    {
+      "id": "638c22d6-7d2e-40a8-9623-94fe066cf85a",
+      "action": "CUSTOMER VOUCH",
+      "detail": "luxurydis01@gmail.com rated 5/5",
+      "at": 1797337695597
+    },
+    {
+      "id": "cfd1a8ca-cc47-405b-b9b6-f6226734bc7f",
+      "action": "ORDER CREATED",
+      "detail": "UUS-19D0764342E3 • luxurydis01@gmail.com • credit $6.00",
+      "at": 1797337678548
+    },
+    {
+      "id": "89efe6cf-59cf-4304-9e1b-68bfef537f5d",
+      "action": "CUSTOMER LOGIN",
+      "detail": "1481608107900670044",
+      "at": 1797337661099
+    },
+    {
+      "id": "59ea9c13-ec9c-4b53-984b-1be98a183548",
+      "action": "CUSTOMER LOGIN",
+      "detail": "1481608107900670044",
+      "at": 1797337642601
+    },
+    {
+      "id": "7159c92f-61df-42e0-9a3c-9712f39df9e6",
+      "action": "CUSTOMER BALANCE CREDIT",
+      "detail": "Discord ID 1481608107900670044 +$500.00 — Admin wallet credit",
+      "at": 1797337633983
+    },
+    {
+      "id": "3dfba14e-1f0a-4b2a-84ac-3cb12c7fa5e7",
+      "action": "ADMIN LOGIN",
+      "detail": "1481608107900670044",
+      "at": 1797337354652
+    },
+    {
+      "id": "469c601d-f0d9-4d5e-81b0-a658ac3ec80d",
+      "action": "CUSTOMER LOGIN",
+      "detail": "1481608107900670044",
+      "at": 1797337332367
+    },
+    {
+      "id": "b77e139e-4c65-4483-946e-d99fd40b86d6",
+      "action": "ADMIN LOGIN",
+      "detail": "1481608107900670044",
+      "at": 1797337192138
+    },
+    {
+      "id": "f427831c-b977-410e-81a2-399d75894161",
+      "action": "ADMIN LOGIN",
+      "detail": "1481608107900670044",
+      "at": 1797336097921
+    },
     {
       "id": "66b2577b-9ffe-4dcb-9614-2254a45f9749",
       "action": "VOUCH DELETED",
@@ -1451,5 +2254,6 @@
       "detail": "1481608107900670044",
       "at": 1795283652533
     }
-  ]
+  ],
+  "discordFeedbackCursor": "1582374535460560896"
 }
