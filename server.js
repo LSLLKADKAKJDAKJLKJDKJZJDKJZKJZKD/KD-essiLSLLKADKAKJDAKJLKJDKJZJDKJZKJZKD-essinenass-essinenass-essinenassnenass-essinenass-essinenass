@@ -6,10 +6,15 @@ Object.assign(process.env, {
   PUBLIC_URL: 'https://ultraupstore.shop',
   SESSION_SECRET: 'ultraup_super_secret_key_change_me_2026',
 
-  DISCORD_BOT_TOKEN: 'MTU3MzAwOTcyMjczNzY5Njc4OA.G_kk0E.a1CmIVqn51T-iJCx1A35omI1LdCLSLjCK5WHtU',
+  DISCORD_BOT_TOKEN: 'MTU3MzAwOTcyMjczNzY5Njc4OA.GHDhNp.DHK3Aa9DLCJEfwDzChYgCPzel8kicb5O4GZxaQ',
+  // Separate Discord servers for administrator and customer authentication.
+  ADMIN_GUILD_ID: '1525732058771750923',
+  CUSTOMER_GUILD_ID: '567489354931634196',
+  DISCORD_FEEDBACK_CHANNEL_ID: '1558920640541630624',
+  // Legacy default retained for existing support/integration features.
   GUILD_ID: '1525732058771750923',
   ADMIN_ROLE_ID: '1525733568939298957',
-  EXTRA_ADMIN_ROLE_IDS: '',
+  EXTRA_ADMIN_ROLE_IDS: '1581348336898670913',
 
   LTC_WALLET_ADDRESS: 'LboQg7wzWTQMCH3qQkCwKbC5gjqhZEFRt4',
 
@@ -35,14 +40,14 @@ const DATA = path.join(ROOT, 'data');
 const DB_FILE = path.join(DATA, 'store.json');
 fs.mkdirSync(DATA, { recursive: true });
 
-const defaults = { products: [], updates: [], orders: [], coupons: [], customers: [], vouches: [], webhookLogs: [], discordLinkedAccounts: [], restockSubscribers: [], supportTickets: [], settings: { storeName: 'ULTRA UP STORE', logoUrl:'/logo.webp', faviconUrl:'/logo.webp', accentColor:'#24d4df', announcement:'', announcementEnabled:false, popupTitle:'WELCOME TO ULTRA UP STORE', popupText:'Premium digital products. Secure Litecoin checkout. Fast delivery.', popupEnabled:false }, activity: [] };
+const defaults = { products: [], updates: [], orders: [], coupons: [], customers: [], vouches: [], webhookLogs: [], discordLinkedAccounts: [], restockSubscribers: [], supportTickets: [], settings: { storeName: 'ULTRA UP STORE', logoUrl:'/logo.png', faviconUrl:'/logo.png', accentColor:'#24d4df', announcement:'', announcementEnabled:false, popupTitle:'WELCOME TO ULTRA UP STORE', popupText:'Premium digital products. Secure Litecoin checkout. Fast delivery.', popupEnabled:false }, activity: [] };
 function loadDB() {
   try { const saved=JSON.parse(fs.readFileSync(DB_FILE, 'utf8')); return { ...defaults, ...saved, updates:saved.updates||[], discordLinkedAccounts:saved.discordLinkedAccounts||[], restockSubscribers:saved.restockSubscribers||[], supportTickets:saved.supportTickets||[], coupons:saved.coupons||[], customers:saved.customers||[], vouches:saved.vouches||[], webhookLogs:saved.webhookLogs||[], settings:{...defaults.settings,...(saved.settings||{})} }; }
   catch { return structuredClone(defaults); }
 }
 let db = loadDB();
 // Resolve the configured brand logo to an absolute URL for email clients.
-// Email clients cannot load relative paths such as /logo.webp.
+// Email clients cannot load relative paths such as /logo.png.
 function absolutePublicUrl(value = '') {
   const raw = String(value || '').trim();
   const base = String(process.env.PUBLIC_URL || '').trim().replace(/\/$/, '');
@@ -53,7 +58,7 @@ function absolutePublicUrl(value = '') {
 }
 function storeLogoUrl() {
   const base = String(process.env.PUBLIC_URL || '').trim().replace(/\/+$/, '');
-  return /^https:\/\//i.test(base) ? `${base}/logo.webp` : '';
+  return /^https:\/\//i.test(base) ? `${base}/logo.png` : '';
 }
 // One legacy delivery line becomes one finite stock unit. This preserves existing products while enabling per-account inventory.
 let inventoryMigrated=false;
@@ -221,7 +226,7 @@ async function hasAdminRole(userId) {
   }
 }
 
-async function discordEmbedDM(userId, code) {
+async function discordEmbedDM(userId, code, purpose = 'ADMIN') {
   if (!process.env.DISCORD_BOT_TOKEN) {
     throw new Error('Discord bot token is not configured.');
   }
@@ -242,28 +247,37 @@ async function discordEmbedDM(userId, code) {
     throw new Error(channel.message || 'Could not open Discord DM. Enable DMs from server members.');
   }
 
-  const publicBase = String(process.env.PUBLIC_URL || '').trim().replace(/\/+$/, '');
-  const logo = /^https?:\/\//i.test(publicBase) ? `${publicBase}/logo.webp` : null;
+const publicBase = String(process.env.PUBLIC_URL || '').trim().replace(/\/+$/, '');
+const fallbackLogo = 'https://i.ibb.co/YBzH3brJ/logo.png';
+const logo = /^https?:\/\//i.test(publicBase) ? `${publicBase}/logo.png` : fallbackLogo;
 
-  const sent = await fetch(`https://discord.com/api/v10/channels/${channel.id}/messages`, {
-    method: 'POST',
-    headers,
-    body: JSON.stringify({
-      embeds: [
-        {
-          title: 'ULTRA STORE ADMIN VERIFICATION',
-          description:
-            `Your one-time administrator verification code is:\n\n**${code}**\n\n` +
-            `This code expires in **5 minutes**. Never share it with anyone.`,
-          color: 0x22c7d6,
-          ...(logo ? { thumbnail: { url: logo } } : {}),
-          footer: { text: 'ULTRA STORE • Private administrator access' },
-          timestamp: new Date().toISOString()
-        }
-      ],
-      allowed_mentions: { parse: [] }
-    })
-  });
+console.log('Using embed logo URL:', logo);
+
+const sent = await fetch(`https://discord.com/api/v10/channels/${channel.id}/messages`, {
+  method: 'POST',
+  headers: {
+    ...headers,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    embeds: [
+      {
+        title: purpose === 'CUSTOMER' ? 'ULTRA STORE CUSTOMER VERIFICATION' : 'ULTRA STORE ADMIN VERIFICATION',
+        description:
+          `Your one-time ${purpose === 'CUSTOMER' ? 'customer' : 'administrator'} verification code is:\n\n**${code}**\n\n` +
+          `This code expires in **5 minutes**. Never share it with anyone.`,
+        color: 0x22c7d6,
+        thumbnail: { url: logo },
+        footer: { text: purpose === 'CUSTOMER' ? 'ULTRA STORE • Secure customer access' : 'ULTRA STORE • Private administrator access' },
+        timestamp: new Date().toISOString()
+      }
+    ],
+    allowed_mentions: { parse: [] }
+  })
+});
+
+const rawRes = await sent.text();
+console.log('Discord status:', sent.status, rawRes);
 
   if (!sent.ok) {
     const errBody = await sent.text().catch(() => '');
@@ -271,12 +285,38 @@ async function discordEmbedDM(userId, code) {
     throw new Error('Discord could not deliver the verification code.');
   }
 }
+const AUTH_SESSION_TTL = 30 * 24 * 60 * 60 * 1000; // 30 days
+
 function admin(req,res,next) {
   if (!req.session.adminId || !req.session.adminUntil || req.session.adminUntil < Date.now()) {
-    req.session.destroy(()=>{});
+    // Clear only the admin login. Do not destroy a valid customer session.
+    delete req.session.adminId;
+    delete req.session.adminUntil;
     return res.status(401).json({error:'Admin session expired. Please sign in again.'});
   }
+  // Sliding expiry: keep the admin signed in while actively using the panel.
+  req.session.adminUntil = Date.now() + AUTH_SESSION_TTL;
+  if (req.session.cookie) req.session.cookie.maxAge = AUTH_SESSION_TTL;
   next();
+}
+
+function getActiveCustomerDiscordId(req) {
+  const id = req.session?.customerDiscordId;
+  if (!validDiscordId(id)) return null;
+
+  // Backward compatibility for customer sessions created before this update.
+  if (!req.session.customerUntil) req.session.customerUntil = Date.now() + AUTH_SESSION_TTL;
+  if (req.session.customerUntil < Date.now()) {
+    delete req.session.customerDiscordId;
+    delete req.session.customerLoginAt;
+    delete req.session.customerUntil;
+    return null;
+  }
+
+  // Sliding expiry: active customers stay signed in.
+  req.session.customerUntil = Date.now() + AUTH_SESSION_TTL;
+  if (req.session.cookie) req.session.cookie.maxAge = AUTH_SESSION_TTL;
+  return String(id);
 }
 function cleanProduct(body, old={}) {
   const name=String(body.name ?? old.name ?? '').trim().slice(0,90);
@@ -463,6 +503,118 @@ async function discordSupportRequest(method, endpoint, body) {
   }
   return data;
 }
+
+async function getDiscordProfile(userId) {
+  const id = String(userId || '').trim();
+  if (!validDiscordId(id)) throw new Error('Invalid Discord user ID.');
+  const user = await discordSupportRequest('GET', `/users/${id}`);
+  const avatar = user.avatar
+    ? `https://cdn.discordapp.com/avatars/${id}/${user.avatar}.${String(user.avatar).startsWith('a_') ? 'gif' : 'png'}?size=128`
+    : `https://cdn.discordapp.com/embed/avatars/${Number((BigInt(id) >> 22n) % 6n)}.png`;
+  return {
+    id,
+    username: String(user.username || 'Discord user'),
+    globalName: String(user.global_name || user.username || 'Discord user'),
+    avatarUrl: avatar
+  };
+}
+
+// Import feedback written by real members in the configured Discord channel.
+// This is READ-ONLY: the bot never posts a message to the feedback channel.
+const feedbackSyncState = { running: false, lastSyncAt: 0, lastError: '' };
+async function syncDiscordFeedback() {
+  if (feedbackSyncState.running) return { imported: 0, skipped: true };
+  feedbackSyncState.running = true;
+  let imported = 0;
+  try {
+    const channelId = String(process.env.DISCORD_FEEDBACK_CHANNEL_ID || '').trim();
+    const customerGuildId = String(process.env.CUSTOMER_GUILD_ID || '').trim();
+    if (!validDiscordId(channelId) || !validDiscordId(customerGuildId)) {
+      throw new Error('Discord feedback channel or customer server is not configured.');
+    }
+
+    const channel = await discordSupportRequest('GET', `/channels/${channelId}`);
+    if (String(channel.guild_id || '') !== customerGuildId) {
+      throw new Error('The configured feedback channel is not inside the Customer Discord server.');
+    }
+
+    const cursor = String(db.discordFeedbackCursor || '').trim();
+    const query = cursor
+      ? `?after=${encodeURIComponent(cursor)}&limit=100`
+      : '?limit=100';
+    const messages = await discordSupportRequest('GET', `/channels/${channelId}/messages${query}`);
+
+    // Discord's history endpoint may return newest-first; sort by snowflake before saving.
+    const ordered = [...messages].sort((a, b) =>
+      BigInt(a.id) < BigInt(b.id) ? -1 : BigInt(a.id) > BigInt(b.id) ? 1 : 0
+    );
+
+    const known = new Set((db.vouches || []).map(v => String(v.discordMessageId || '')).filter(Boolean));
+    let newestSeen = cursor;
+
+    for (const message of ordered) {
+      if (!message?.id) continue;
+      if (!newestSeen || BigInt(message.id) > BigInt(newestSeen)) newestSeen = String(message.id);
+
+      // Only actual human-authored Discord messages count. Ignore bots and webhooks.
+      if (message.author?.bot || message.webhook_id || !message.author?.id) continue;
+      if (known.has(String(message.id))) continue;
+
+      const content = String(message.content || '').trim().slice(0, 500);
+      if (content.length < 5) continue;
+
+      const user = message.author;
+      const memberName = String(
+        message.member?.nick ||
+        user.global_name ||
+        user.username ||
+        'Discord customer'
+      ).trim().slice(0, 50);
+
+      let avatarUrl = '';
+      if (user.avatar) {
+        avatarUrl = `https://cdn.discordapp.com/avatars/${user.id}/${user.avatar}.png?size=96`;
+      } else {
+        const defaultAvatar = Number((BigInt(user.id) >> 22n) % 6n);
+        avatarUrl = `https://cdn.discordapp.com/embed/avatars/${defaultAvatar}.png`;
+      }
+
+      db.vouches.unshift({
+        id: crypto.randomUUID(),
+        name: memberName,
+        message: content,
+        rating: null,
+        visible: true,
+        createdAt: Date.parse(message.timestamp) || Date.now(),
+        source: 'discord',
+        discordMessageId: String(message.id),
+        discordUserId: String(user.id),
+        avatarUrl,
+        discordUrl: `https://discord.com/channels/${customerGuildId}/${channelId}/${message.id}`
+      });
+      known.add(String(message.id));
+      imported++;
+    }
+
+    if (newestSeen) db.discordFeedbackCursor = newestSeen;
+    if (imported || newestSeen !== cursor) saveDB();
+    feedbackSyncState.lastSyncAt = Date.now();
+    feedbackSyncState.lastError = '';
+    return { imported };
+  } catch (error) {
+    feedbackSyncState.lastError = error.message;
+    console.error('[Discord feedback sync]', error.message);
+    throw error;
+  } finally {
+    feedbackSyncState.running = false;
+  }
+}
+
+// Run once on startup, then periodically. The website reads these saved vouches;
+// the bot does not send or repost anything into Discord.
+setTimeout(() => syncDiscordFeedback().catch(() => {}), 12000).unref();
+setInterval(() => syncDiscordFeedback().catch(() => {}), 30000).unref();
+
 function ticketByPublicId(id){return db.supportTickets.find(t=>t.publicId===id && t.closed!==true);}
 async function closeSupportTicket(ticket, reason='closed'){
   if(!ticket || ticket.closed) return;
@@ -565,7 +717,7 @@ app.post('/api/support/:ticketId/close',rateLimit({windowMs:60*1000,limit:5}),as
   catch(e){console.error('[support close]',e.message);res.status(502).json({error:'Could not close the Discord support channel. Please try again.'});}
 });
 
-app.get('/api/store', (req,res)=>res.json({name:db.settings.storeName, settings:{logoUrl:db.settings.logoUrl||'/logo.webp',faviconUrl:db.settings.faviconUrl||'/logo.webp',accentColor:db.settings.accentColor||'#24d4df',announcement:db.settings.announcement||'',announcementEnabled:!!db.settings.announcementEnabled,popupTitle:db.settings.popupTitle||'',popupText:db.settings.popupText||'',popupEnabled:!!db.settings.popupEnabled,discordUrl:db.settings.discordUrl||'https://discord.gg/Ultra-Up',telegramUrl:db.settings.telegramUrl||''}, products:db.products.filter(p=>p.active).map(publicProduct), paymentEnabled:!!process.env.LTC_WALLET_ADDRESS, confirmations:'1 network confirmation'}));
+app.get('/api/store', (req,res)=>res.json({name:db.settings.storeName, settings:{logoUrl:db.settings.logoUrl||'/logo.png',faviconUrl:db.settings.faviconUrl||'/logo.png',accentColor:db.settings.accentColor||'#24d4df',announcement:db.settings.announcement||'',announcementEnabled:!!db.settings.announcementEnabled,popupTitle:db.settings.popupTitle||'',popupText:db.settings.popupText||'',popupEnabled:!!db.settings.popupEnabled,discordUrl:db.settings.discordUrl||'https://discord.gg/Ultra-Up',telegramUrl:db.settings.telegramUrl||''}, products:db.products.filter(p=>p.active).map(publicProduct), paymentEnabled:!!process.env.LTC_WALLET_ADDRESS, confirmations:'1 network confirmation'}));
 app.get('/api/rate/ltc', async(req,res)=>{ try { res.json({usd:await getLtcUsd()}); } catch(e) { res.status(503).json({error:e.message}); } });
 
 app.post('/api/orders', rateLimit({windowMs:10*60*1000,limit:12}), async(req,res)=>{
@@ -596,9 +748,12 @@ app.post('/api/orders', rateLimit({windowMs:10*60*1000,limit:12}), async(req,res
     let creditUsedUsd=0, customer=null;
     const paymentMethod=String(req.body.paymentMethod||'ltc').toLowerCase();
     if(!['ltc','balance'].includes(paymentMethod)) return res.status(400).json({error:'Choose Store Balance or Litecoin.'});
+    const signedCustomerDiscordId = getActiveCustomerDiscordId(req);
     if(paymentMethod==='balance'){
-      if(!req.session.customerEmail || req.session.customerEmail!==email) return res.status(401).json({error:'Sign in to your customer account to pay with Store Balance.'});
-      customer=findCustomer(email); const available=Number(customer.balanceUsd)||0;
+      if(!signedCustomerDiscordId || (discordId && discordId !== signedCustomerDiscordId)) return res.status(401).json({error:'Sign in to your customer account with Discord before using Store Balance.'});
+      customer=findCustomerByDiscordId(signedCustomerDiscordId);
+      if(!customer.email) customer.email=email;
+      const available=Number(customer.balanceUsd)||0;
       if(available<grossUsd) return res.status(400).json({error:`Insufficient store balance. Available: $${available.toFixed(2)}.`});
       creditUsedUsd=grossUsd;
     }
@@ -614,12 +769,17 @@ app.post('/api/orders', rateLimit({windowMs:10*60*1000,limit:12}), async(req,res
     const items=products.map(({p,qty,option,optionIndex,tracked})=>{const picked=tracked?availableInventory(p).slice(0,qty):[];return {productId:p.id,name:p.name,optionName:option?.name||'',optionIndex,deliveryContent:option?.delivery||'',inventoryItems:picked.map(x=>({id:x.id,content:x.content})),qty,unitUsd:Number(option?.price||p.price)};});
     for(const item of items){const p=db.products.find(x=>x.id===item.productId);for(const row of item.inventoryItems||[]){const live=p.inventory.find(x=>x.id===row.id);if(live)live.reservedBy=id;}}
     const fullyPaid=dueUsd<=0;
-    const order={id,accessHash:sha(accessToken),email,discordId:discordId||null,notifications:{email:'pending',discord:discordId?'pending':'not_provided'},couponCode:couponCode||null,subtotalUsd:Number(subtotal.toFixed(2)),discountUsd:Number(discount.toFixed(2)),creditUsedUsd,grossUsd,items,totalUsd:grossUsd,dueUsd,ltcUsd:rate,amountSats:sats,amountLtc:satsToLtc(sats),address:dueUsd>0?address:'',paymentMethod:paymentMethod==='balance'?'Store Balance':'Litecoin (LTC)',status:fullyPaid?'paid':'awaiting_payment',createdAt:Date.now(),expiresAt:Date.now()+30*60*1000};
+    const orderDiscordId = signedCustomerDiscordId || discordId || null;
+    if (signedCustomerDiscordId && !customer) {
+      customer = findCustomerByDiscordId(signedCustomerDiscordId);
+      if (!customer.email) customer.email = email;
+    }
+    const order={id,accessHash:sha(accessToken),email,discordId:orderDiscordId,customerDiscordId:signedCustomerDiscordId,notifications:{email:'pending',discord:orderDiscordId?'pending':'not_provided'},couponCode:couponCode||null,subtotalUsd:Number(subtotal.toFixed(2)),discountUsd:Number(discount.toFixed(2)),creditUsedUsd,grossUsd,items,totalUsd:grossUsd,dueUsd,ltcUsd:rate,amountSats:sats,amountLtc:satsToLtc(sats),address:dueUsd>0?address:'',paymentMethod:paymentMethod==='balance'?'Store Balance':'Litecoin (LTC)',status:fullyPaid?'paid':'awaiting_payment',createdAt:Date.now(),expiresAt:Date.now()+30*60*1000};
     if(fullyPaid){order.confirmedAt=Date.now();order.delivery=items.map(item=>({name:item.optionName?`${item.name} — ${item.optionName}`:item.name,content:(item.inventoryItems||[]).map(x=>x.content).join('\n')||item.deliveryContent||(db.products.find(x=>x.id===item.productId)?.delivery||'Delivery content unavailable. Contact support.')}));consumeOrderInventory(order);}
     db.orders.unshift(order);if(coupon)coupon.uses=(coupon.uses||0)+1;if(customer&&creditUsedUsd>0)customer.balanceUsd=Number((customer.balanceUsd-creditUsedUsd).toFixed(2));saveDB();log('ORDER CREATED',`${id} • ${email} • credit $${creditUsedUsd.toFixed(2)}`);
     if(fullyPaid) notifyOrderPaid(order).catch(e=>console.error('[Paid notifications]',e.message));
     else notifyOrderCreated(order).catch(e=>console.error('[Order notifications]',e.message));
-    res.json({id,accessToken,email,discordId,totalUsd:order.totalUsd,dueUsd,creditUsedUsd,paid:fullyPaid,amountLtc:order.amountLtc,address:order.address,expiresAt:order.expiresAt,ltcUsd:rate,notifications:order.notifications});
+    res.json({id,accessToken,email,discordId:orderDiscordId,totalUsd:order.totalUsd,dueUsd,creditUsedUsd,paid:fullyPaid,amountLtc:order.amountLtc,address:order.address,expiresAt:order.expiresAt,ltcUsd:rate,notifications:order.notifications});
   } catch(e) { console.error(e); res.status(400).json({error:e.message||'Could not create order.'}); }
 });
 app.get('/api/orders/:id', (req,res)=>{
@@ -628,30 +788,245 @@ app.get('/api/orders/:id', (req,res)=>{
   const result={id:o.id,email:o.email||'',discordId:o.discordId||null,status:o.status,amountLtc:o.amountLtc,address:o.address,paymentMethod:o.paymentMethod||'Litecoin (LTC)',creditUsedUsd:o.creditUsedUsd||0,dueUsd:o.dueUsd??o.totalUsd,expiresAt:o.expiresAt,txid:o.txid||null,delivery:o.status==='paid'?o.delivery:null,notifications:o.notifications||{email:'unknown',discord:o.discordId?'unknown':'not_provided'}};
   res.json(result);
 });
+// ==========================================
+// ADMIN ACCESS CONFIGURATION
+// ==========================================
 
-app.post('/api/admin/request-code', rateLimit({windowMs:15*60*1000,limit:8}), async(req,res)=>{
-  const id=String(req.body.discordId||'').trim();
-  if(!validDiscordId(id)) return res.status(400).json({error:'Enter a valid Discord user ID.'});
-  if(!throttle('otp:'+id,3)) return res.status(429).json({error:'Too many codes requested. Try again later.'});
-  if(!await hasAdminRole(id)) return res.status(403).json({error:'Your Discord account does not have the required admin role.'});
-  const code=String(crypto.randomInt(0,1000000)).padStart(6,'0');
-  otp.set(id,{hash:sha(code),expiresAt:Date.now()+5*60*1000,attempts:0});
-  try { await discordEmbedDM(id,code); res.json({ok:true,message:'A verification code was sent to your Discord DMs.'}); }
-  catch(e) { otp.delete(id); res.status(502).json({error:e.message}); }
-});
-app.post('/api/admin/verify-code', async(req,res)=>{
-  const id=String(req.body.discordId||'').trim(), code=String(req.body.code||'').trim(), record=otp.get(id);
-  if(!record || record.expiresAt<Date.now()) { otp.delete(id); return res.status(400).json({error:'Code expired. Request a new one.'}); }
-  if(++record.attempts>5) { otp.delete(id); return res.status(429).json({error:'Too many incorrect attempts.'}); }
-  if(!safeEq(record.hash,sha(code))) return res.status(400).json({error:'Incorrect code.'});
-  if(!await hasAdminRole(id)) { otp.delete(id); return res.status(403).json({error:'Required Discord role not found.'}); }
+// Check membership through Discord REST API. No discord.js client is required.
+// Membership alone is sufficient; no role check is performed.
+async function canAccessGuild(id, configuredGuildId, accessLabel) {
+  const guildId = String(configuredGuildId || '').trim();
+  const botToken = String(process.env.DISCORD_BOT_TOKEN || '').trim();
+  const serverName = accessLabel === 'ADMIN ACCESS' ? 'Admin' : 'Customer';
+
+  if (!validDiscordId(id)) return false;
+  if (!validDiscordId(guildId)) {
+    console.error(`[${accessLabel}] Guild ID is missing or invalid:`, guildId || '(empty)');
+    throw new Error(`${serverName} server ID is missing or invalid in server.js.`);
+  }
+  if (!botToken) {
+    console.error(`[${accessLabel}] DISCORD_BOT_TOKEN is missing.`);
+    throw new Error('Discord bot is not configured.');
+  }
+
+  const headers = { Authorization: `Bot ${botToken}` };
+  const options = { headers, signal: AbortSignal.timeout(10000) };
+
+  // First confirm that the bot itself can see the configured guild.
+  const guildResponse = await fetch(
+    `https://discord.com/api/v10/guilds/${guildId}`,
+    options
+  );
+  if (guildResponse.status === 404) {
+    throw new Error(`The bot is not in the ${serverName} Discord server (${guildId}). Invite the same bot to that server, then try again.`);
+  }
+  if (!guildResponse.ok) {
+    const detail = await guildResponse.text().catch(() => '');
+    console.error(`[${accessLabel}] Guild lookup failed:`, guildResponse.status, detail.slice(0, 500));
+    if (guildResponse.status === 401) throw new Error('Discord bot token is invalid. Update DISCORD_BOT_TOKEN in server.js.');
+    if (guildResponse.status === 403) throw new Error(`The bot cannot access the ${serverName} server. Check its server access and permissions.`);
+    throw new Error(`Could not access the ${serverName} Discord server (HTTP ${guildResponse.status}).`);
+  }
+
+  // Then check whether this exact Discord user is a member of that guild.
+  const memberResponse = await fetch(
+    `https://discord.com/api/v10/guilds/${guildId}/members/${encodeURIComponent(id)}`,
+    options
+  );
+  if (memberResponse.status === 200) return true;
+  if (memberResponse.status === 404) return false;
+
+  const detail = await memberResponse.text().catch(() => '');
+  console.error(`[${accessLabel}] Member lookup failed:`, memberResponse.status, detail.slice(0, 500));
+  if (memberResponse.status === 401) throw new Error('Discord bot token is invalid. Update DISCORD_BOT_TOKEN in server.js.');
+  if (memberResponse.status === 403) throw new Error(`The bot cannot check members in the ${serverName} server. Check its permissions and Discord configuration.`);
+  throw new Error(`Could not verify ${serverName} server membership (HTTP ${memberResponse.status}).`);
+}
+
+async function canAccessAdmin(id) {
+  return canAccessGuild(id, process.env.ADMIN_GUILD_ID || process.env.GUILD_ID, 'ADMIN ACCESS');
+}
+
+async function canAccessCustomer(id) {
+  return canAccessGuild(id, process.env.CUSTOMER_GUILD_ID, 'CUSTOMER ACCESS');
+}
+
+// ==========================================
+// ADMIN REQUEST VERIFICATION CODE
+// ==========================================
+
+app.post('/api/admin/request-code',
+  rateLimit({ windowMs: 15 * 60 * 1000, limit: 8 }),
+  async (req, res) => {
+
+    const id = String(req.body.discordId || '').trim();
+
+    if (!validDiscordId(id)) {
+      return res.status(400).json({
+        error: 'Enter a valid Discord user ID.'
+      });
+    }
+
+    if (!throttle('otp:' + id, 3)) {
+      return res.status(429).json({
+        error: 'Too many codes requested. Try again later.'
+      });
+    }
+
+    // Guild membership instead of Admin Role
+    let isMember;
+    try {
+      isMember = await canAccessAdmin(id);
+    } catch (error) {
+      console.error('[ADMIN REQUEST CODE] Membership check failed:', error.message);
+      return res.status(502).json({ error: error.message || 'Could not verify Discord server membership.' });
+    }
+    if (!isMember) {
+      return res.status(403).json({
+        error: 'Your Discord account is not a member of the required server.'
+      });
+    }
+
+    const code = String(
+      crypto.randomInt(0, 1000000)
+    ).padStart(6, '0');
+
+    otp.set(id, {
+      hash: sha(code),
+      expiresAt: Date.now() + 5 * 60 * 1000,
+      attempts: 0
+    });
+
+    try {
+      await discordEmbedDM(id, code);
+
+      res.json({
+        ok: true,
+        message: 'A verification code was sent to your Discord DMs.'
+      });
+
+    } catch (e) {
+      otp.delete(id);
+
+      res.status(502).json({
+        error: e.message
+      });
+    }
+  }
+);
+
+
+// ==========================================
+// ADMIN VERIFY VERIFICATION CODE
+// ==========================================
+
+app.post('/api/admin/verify-code', async (req, res) => {
+
+  const id = String(req.body.discordId || '').trim();
+  const code = String(req.body.code || '').trim();
+
+  const record = otp.get(id);
+
+  if (!validDiscordId(id)) {
+    return res.status(400).json({
+      error: 'Invalid Discord ID.'
+    });
+  }
+
+  if (!record || record.expiresAt < Date.now()) {
+    otp.delete(id);
+
+    return res.status(400).json({
+      error: 'Code expired. Request a new one.'
+    });
+  }
+
+  if (++record.attempts > 5) {
+    otp.delete(id);
+
+    return res.status(429).json({
+      error: 'Too many incorrect attempts.'
+    });
+  }
+
+  if (!safeEq(record.hash, sha(code))) {
+    return res.status(400).json({
+      error: 'Incorrect code.'
+    });
+  }
+
+  // Recheck server membership
+  let isMember;
+  try {
+    isMember = await canAccessAdmin(id);
+  } catch (error) {
+    otp.delete(id);
+    console.error('[ADMIN VERIFY CODE] Membership check failed:', error.message);
+    return res.status(502).json({ error: error.message || 'Could not verify Discord server membership.' });
+  }
+  if (!isMember) {
+    otp.delete(id);
+    return res.status(403).json({
+      error: 'Required Discord server membership not found.'
+    });
+  }
+
   otp.delete(id);
-  req.session.adminId=id; req.session.adminUntil=Date.now()+8*60*60*1000;
-  log('ADMIN LOGIN',id);
-  res.json({ok:true});
+  let adminProfile;
+  try {
+    adminProfile = await getDiscordProfile(id);
+  } catch (error) {
+    console.error('[ADMIN VERIFY CODE] Could not load Discord profile:', error.message);
+    adminProfile = { id, username: 'Discord user', globalName: 'Discord user',
+      avatarUrl: `https://cdn.discordapp.com/embed/avatars/${Number((BigInt(id) >> 22n) % 6n)}.png` };
+  }
+
+  const customerSession = {
+    customerDiscordId: req.session.customerDiscordId,
+    customerLoginAt: req.session.customerLoginAt,
+    customerUntil: req.session.customerUntil,
+    customerProfile: req.session.customerProfile
+  };
+  req.session.regenerate((err) => {
+    if (err) {
+      console.error('[ADMIN LOGIN] Session regeneration failed:', err.message);
+      return res.status(500).json({error:'Could not create a secure admin session. Please try again.'});
+    }
+    Object.assign(req.session, Object.fromEntries(
+      Object.entries(customerSession).filter(([, value]) => value !== undefined)
+    ));
+    req.session.adminId = id;
+    req.session.adminProfile = adminProfile;
+    req.session.adminUntil = Date.now() + AUTH_SESSION_TTL;
+    req.session.cookie.maxAge = AUTH_SESSION_TTL;
+    req.session.save((saveErr) => {
+      if (saveErr) {
+        console.error('[ADMIN LOGIN] Session save failed:', saveErr.message);
+        return res.status(500).json({error:'Could not save your admin session. Please try again.'});
+      }
+      log('ADMIN LOGIN', id);
+      return res.json({ok:true});
+    });
+  });
 });
-app.post('/api/admin/logout',admin,(req,res)=>req.session.destroy(()=>res.json({ok:true})));
-app.get('/api/admin/me',admin,(req,res)=>res.json({id:req.session.adminId}));
+app.post('/api/admin/logout',admin,(req,res)=>{
+  delete req.session.adminId;
+  delete req.session.adminUntil;
+  delete req.session.adminProfile;
+  req.session.save(err=>err?res.status(500).json({error:'Could not end admin session.'}):res.json({ok:true}));
+});
+app.get('/api/admin/me',admin,async(req,res)=>{
+  if (!req.session.adminProfile) {
+    try { req.session.adminProfile = await getDiscordProfile(req.session.adminId); }
+    catch (error) {
+      const id = String(req.session.adminId);
+      req.session.adminProfile = {id, username:'Discord user', globalName:'Discord user',
+        avatarUrl:`https://cdn.discordapp.com/embed/avatars/${Number((BigInt(id) >> 22n) % 6n)}.png`};
+    }
+    req.session.save(()=>{});
+  }
+  res.json({id:req.session.adminId,...req.session.adminProfile});
+});
 app.get('/api/admin/overview',admin,(req,res)=>{const paid=db.orders.filter(o=>o.status==='paid');const recent=[...db.orders].sort((a,b)=>(b.createdAt||0)-(a.createdAt||0)).slice(0,8).map(o=>({...o,accessHash:undefined,delivery:undefined}));const customers=new Set(db.orders.map(o=>String(o.email||'').toLowerCase()).filter(Boolean));res.json({revenueUsd:paid.reduce((sum,o)=>sum+Number(o.totalUsd||0),0),orders:db.orders.length,pending:db.orders.filter(o=>o.status==='awaiting_payment').length,activeProducts:db.products.filter(p=>p.active!==false).length,customers:Math.max(customers.size,db.customers.length),reviews:db.vouches.length,outOfStock:db.products.filter(p=>p.stockStatus==='out_of_stock').length,subscribers:(db.restockSubscribers||[]).filter(x=>x.active!==false).length,recent});});
 function autoStoreUpdate(p,type,message=''){const u={id:crypto.randomUUID(),title:type==='restock'?'Product restocked':'New product added',product:p.name,type, message:message||p.description||'',price:Number(p.price||0),oldPrice:null,stock:p.stockStatus==='in_stock'?'Available':p.stockStatus==='on_hold'?'On hold':'Out of stock',visible:true,createdAt:Date.now(),auto:true};db.updates.unshift(u);db.updates=db.updates.slice(0,250);return u;}
 async function sendRestockBroadcast(product,kind){const list=(db.restockSubscribers||[]).filter(x=>x.active!==false&&x.email);if(!list.length||!process.env.RESEND_API_KEY||!process.env.EMAIL_FROM)return {sent:0,configured:false};const subject=kind==='restock'?`Back in stock: ${product.name}`:`New product: ${product.name}`;const site=String(process.env.PUBLIC_URL||'').replace(/\/$/,'');const logo=storeLogoUrl();const safe=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const html=`<div style="font-family:Arial;background:#061116;color:#dff;padding:24px"><div style="max-width:560px;margin:auto">${logo?`<img src="${safe(logo)}" width="64" height="64" alt="ULTRA UP STORE" style="display:block;border-radius:14px;margin-bottom:18px">`:''}<h2 style="color:#24d4df">ULTRA UP STORE</h2><h3>${safe(subject)}</h3><p>${safe(product.description||'A new update is available in the store.')}</p><p><b>$${Number(product.price||0).toFixed(2)}</b></p><a href="${safe(site)}" style="color:#24d4df">Visit Store</a><p style="font-size:11px;color:#899ba2">You subscribed to store notifications. Contact store support to unsubscribe.</p></div></div>`;let sent=0;for(const sub of list){try{const r=await fetch('https://api.resend.com/emails',{method:'POST',headers:{Authorization:`Bearer ${process.env.RESEND_API_KEY}`,'Content-Type':'application/json'},body:JSON.stringify({from:process.env.EMAIL_FROM,to:[sub.email],subject,html}),signal:AbortSignal.timeout(10000)});if(r.ok)sent++;}catch{}}return {sent,configured:true};}
@@ -662,13 +1037,13 @@ app.delete('/api/admin/products/:id',admin,(req,res)=>{ const i=db.products.find
 app.get('/api/admin/orders',admin,(req,res)=>res.json(db.orders.map(o=>({...o,accessHash:undefined,delivery:undefined}))));
 app.post('/api/admin/orders/:id/refund-note',admin,(req,res)=>{ const o=db.orders.find(x=>x.id===req.params.id); if(!o)return res.status(404).json({error:'Order not found.'}); o.adminNote=String(req.body.note||'').slice(0,500); saveDB(); res.json({ok:true}); });
 app.get('/api/admin/activity',admin,(req,res)=>res.json(db.activity.slice(0,100)));
-app.get('/api/admin/settings',admin,(req,res)=>res.json({...db.settings,ltcConfigured:!!process.env.LTC_WALLET_ADDRESS,guildConfigured:!!process.env.GUILD_ID,roleConfigured:allowedRoles.size>0}));
+app.get('/api/admin/settings',admin,(req,res)=>res.json({...db.settings,ltcConfigured:!!process.env.LTC_WALLET_ADDRESS,guildConfigured:!!(process.env.ADMIN_GUILD_ID||process.env.GUILD_ID),roleConfigured:allowedRoles.size>0}));
 app.put('/api/admin/settings',admin,(req,res)=>{
   const b=req.body||{};
   const str=(v,max)=>String(v??'').trim().slice(0,max);
   db.settings.storeName=str(b.storeName||'ULTRA UP STORE',70)||'ULTRA UP STORE';
-  db.settings.logoUrl=str(b.logoUrl||'/logo.webp',500);
-  db.settings.faviconUrl=str(b.faviconUrl||'/logo.webp',500);
+  db.settings.logoUrl=str(b.logoUrl||'/logo.png',500);
+  db.settings.faviconUrl=str(b.faviconUrl||'/logo.png',500);
   db.settings.accentColor=/^#[0-9a-fA-F]{6}$/.test(b.accentColor)?b.accentColor:'#24d4df';
   db.settings.announcement=str(b.announcement,500);
   db.settings.announcementEnabled=!!b.announcementEnabled;
@@ -681,130 +1056,216 @@ app.put('/api/admin/settings',admin,(req,res)=>{
 });
 
 
-// Customer email OTP accounts and store-credit wallet.
+// Customer Discord ID OTP accounts and store-credit wallet.
+// Customer login requires membership in GUILD_ID and sends the OTP by Discord DM.
 const customerOtp = new Map();
+
 function findCustomer(email) {
-  let c=db.customers.find(x=>x.email===email);
-  if(!c){ c={email,balanceUsd:0,createdAt:Date.now()}; db.customers.push(c); saveDB(); }
+  const normalized = String(email || '').trim().toLowerCase();
+  let c = db.customers.find(x => String(x.email || '').toLowerCase() === normalized);
+  if (!c) {
+    c = { email: normalized, balanceUsd: 0, createdAt: Date.now() };
+    db.customers.push(c);
+    saveDB();
+  }
   return c;
-}function escapeHtml(v) {
+}
+
+function findCustomerByDiscordId(discordId) {
+  const id = String(discordId || '').trim();
+  let c = db.customers.find(x => String(x.discordId || '') === id);
+  if (!c) {
+    c = { discordId: id, email: '', balanceUsd: 0, createdAt: Date.now() };
+    db.customers.push(c);
+    saveDB();
+  }
+  return c;
+}
+
+function escapeHtml(v) {
   return String(v ?? '').replace(/[&<>"']/g, (c) => ({
-    '&': '&amp;',
-    '<': '&lt;',
-    '>': '&gt;',
-    '"': '&quot;',
-    "'": '&#39;'
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
   }[c]));
 }
 
 app.post('/api/customer/request-code', rateLimit({ windowMs: 15 * 60 * 1000, limit: 5 }), async (req, res) => {
-  const email = String(req.body?.email || '').trim().toLowerCase();
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email.length > 254) {
-    return res.status(400).json({ error: 'Enter a valid email address.' });
+  const discordId = String(req.body?.discordId || '').trim();
+  if (!validDiscordId(discordId)) {
+    return res.status(400).json({ error: 'Enter a valid Discord user ID.' });
   }
-  if (!process.env.RESEND_API_KEY || !process.env.EMAIL_FROM) {
-    console.error('Missing Resend env:', {
-      hasKey: Boolean(process.env.RESEND_API_KEY),
-      emailFrom: process.env.EMAIL_FROM
-    });
-    return res.status(503).json({ error: 'Customer login email is not configured.' });
+  if (!throttle('customer-otp:' + discordId, 3)) {
+    return res.status(429).json({ error: 'Too many codes requested. Try again later.' });
   }
 
-  const code = String(crypto.randomInt(100000, 1000000));
-  customerOtp.set(email, { hash: sha(code), expires: Date.now() + 5 * 60 * 1000 });
+  // Membership check only: customer accounts do not need an admin role.
+  let isMember;
+  try {
+    isMember = await canAccessCustomer(discordId);
+  } catch (error) {
+    console.error('[CUSTOMER REQUEST CODE] Membership check failed:', error.message);
+    return res.status(502).json({ error: error.message || 'Could not verify Discord server membership.' });
+  }
+  if (!isMember) {
+    return res.status(403).json({ error: 'This Discord account was not found in the Customer server. Make sure you entered the ID of the account that joined the Customer server.' });
+  }
 
-  const logoUrl = typeof storeLogoUrl === 'function' ? storeLogoUrl() : '';
-  const safeLogoUrl = /^https?:\/\//i.test(String(logoUrl || '').trim()) ? String(logoUrl).trim() : '';
+  const code = String(crypto.randomInt(0, 1000000)).padStart(6, '0');
+  customerOtp.set(discordId, {
+    hash: sha(code),
+    expiresAt: Date.now() + 5 * 60 * 1000,
+    attempts: 0
+  });
 
   try {
-    const r = await fetch('https://api.resend.com/emails', {
-      method: 'POST',
-      headers: {
-        Authorization: `Bearer ${process.env.RESEND_API_KEY}`,
-        'Content-Type': 'application/json'
-      },
-      body: JSON.stringify({
-        from: process.env.EMAIL_FROM,
-        to: [email],
-        subject: 'Your ULTRA UP STORE login code',
-        text: `ULTRA UP STORE\n\nYour one-time login code: ${code}\nThis code expires in 5 minutes.`,
-        html: `<div style="font-family:Arial;background:#f2f6f7;padding:30px;color:#14252b"><div style="max-width:480px;margin:auto;background:white;border-radius:18px;padding:28px;text-align:center">${safeLogoUrl ? `<img src="${escapeHtml(safeLogoUrl)}" width="64" height="64" alt="ULTRA UP STORE" style="border-radius:14px">` : ''}<h2>ULTRA UP STORE</h2><p>Your one-time login code:</p><h1 style="letter-spacing:8px;color:#18b9c8">${code}</h1><p>This code expires in 5 minutes.</p></div></div>`
-      })
-    });
-
-    if (!r.ok) {
-      const errBody = await r.text().catch(() => '');
-      console.error('RESEND ERROR ->', r.status, errBody);
-      customerOtp.delete(email);
-      return res.status(502).json({ error: 'Could not send login email. Try again later.' });
-    }
-
-    return res.json({ ok: true });
-  } catch (err) {
-    console.error('RESEND FETCH ERROR ->', err);
-    customerOtp.delete(email);
-    return res.status(502).json({ error: 'Email provider unavailable.' });
+    await discordEmbedDM(discordId, code, 'CUSTOMER');
+    return res.json({ ok: true, message: 'A verification code was sent to your Discord DMs.' });
+  } catch (error) {
+    customerOtp.delete(discordId);
+    console.error('[CUSTOMER REQUEST CODE] Discord DM failed:', error.message);
+    return res.status(502).json({ error: error.message || 'Could not send the Discord verification code.' });
   }
 });
 
-app.post('/api/customer/verify-code', rateLimit({ windowMs: 15 * 60 * 1000, limit: 10 }), (req, res) => {
-  const email = String(req.body?.email || '').trim().toLowerCase();
+app.post('/api/customer/verify-code', rateLimit({ windowMs: 15 * 60 * 1000, limit: 10 }), async (req, res) => {
+  const discordId = String(req.body?.discordId || '').trim();
   const code = String(req.body?.code || '').trim();
-
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || !/^\d{6}$/.test(code)) {
-    return res.status(400).json({ error: 'Invalid or expired code.' });
+  if (!validDiscordId(discordId) || !/^\d{6}$/.test(code)) {
+    return res.status(400).json({ error: 'Enter a valid Discord ID and 6-digit code.' });
   }
 
-  const item = customerOtp.get(email);
-  if (!item || item.expires < Date.now() || !safeEq(item.hash, sha(code))) {
-    return res.status(400).json({ error: 'Invalid or expired code.' });
+  const item = customerOtp.get(discordId);
+  if (!item || item.expiresAt < Date.now()) {
+    customerOtp.delete(discordId);
+    return res.status(400).json({ error: 'Code expired. Request a new one.' });
+  }
+  if (++item.attempts > 5) {
+    customerOtp.delete(discordId);
+    return res.status(429).json({ error: 'Too many incorrect attempts. Request a new code.' });
+  }
+  if (!safeEq(item.hash, sha(code))) {
+    return res.status(400).json({ error: 'Incorrect verification code.' });
   }
 
-  customerOtp.delete(email);
-  const c = findCustomer(email) || { email, balanceUsd: 0 };
-  req.session.customerEmail = email;
+  // Recheck membership at verification time so removed members cannot sign in.
+  let isMember;
+  try {
+    isMember = await canAccessCustomer(discordId);
+  } catch (error) {
+    customerOtp.delete(discordId);
+    console.error('[CUSTOMER VERIFY CODE] Membership check failed:', error.message);
+    return res.status(502).json({ error: error.message || 'Could not verify Discord server membership.' });
+  }
+  if (!isMember) {
+    customerOtp.delete(discordId);
+    return res.status(403).json({ error: 'This Discord account is no longer a member of the Customer server.' });
+  }
 
-  return res.json({
-    ok: true,
-    email,
-    balanceUsd: Number(c.balanceUsd || 0)
+  customerOtp.delete(discordId);
+  const customer = findCustomerByDiscordId(discordId);
+  let customerProfile;
+  try {
+    customerProfile = await getDiscordProfile(discordId);
+  } catch (error) {
+    console.error('[CUSTOMER VERIFY CODE] Could not load Discord profile:', error.message);
+    customerProfile = {id:discordId, username:'Discord user', globalName:'Discord user',
+      avatarUrl:`https://cdn.discordapp.com/embed/avatars/${Number((BigInt(discordId) >> 22n) % 6n)}.png`};
+  }
+
+  // Rotate the session ID after successful authentication.
+  const adminSession = {
+    adminId: req.session.adminId,
+    adminUntil: req.session.adminUntil,
+    adminProfile: req.session.adminProfile
+  };
+  req.session.regenerate((err) => {
+    if (err) {
+      console.error('[CUSTOMER LOGIN] Session regeneration failed:', err.message);
+      return res.status(500).json({ error: 'Could not create a secure customer session. Please try again.' });
+    }
+    Object.assign(req.session, Object.fromEntries(
+      Object.entries(adminSession).filter(([, value]) => value !== undefined)
+    ));
+    req.session.customerDiscordId = discordId;
+    req.session.customerProfile = customerProfile;
+    req.session.customerLoginAt = Date.now();
+    req.session.customerUntil = Date.now() + AUTH_SESSION_TTL;
+    req.session.cookie.maxAge = AUTH_SESSION_TTL;
+    req.session.save((saveErr) => {
+      if (saveErr) {
+        console.error('[CUSTOMER LOGIN] Session save failed:', saveErr.message);
+        return res.status(500).json({ error: 'Could not save your customer session. Please try again.' });
+      }
+      log('CUSTOMER LOGIN', discordId);
+      return res.json({
+        ok: true,
+        discordId,
+        username: customerProfile.username,
+        globalName: customerProfile.globalName,
+        avatarUrl: customerProfile.avatarUrl,
+        balanceUsd: Number(customer.balanceUsd || 0)
+      });
+    });
   });
 });
 
-app.get('/api/customer/me', (req, res) => {
-  const email = req.session?.customerEmail;
-  if (!email) {
-    return res.status(401).json({ error: 'Sign in required.' });
+app.get('/api/customer/me', async (req, res) => {
+  const discordId = getActiveCustomerDiscordId(req);
+  if (!discordId) return res.status(401).json({ error: 'Customer session expired. Please sign in again.' });
+  const customer = findCustomerByDiscordId(discordId);
+  if (!req.session.customerProfile) {
+    try { req.session.customerProfile = await getDiscordProfile(discordId); }
+    catch (error) {
+      req.session.customerProfile = {id:discordId, username:'Discord user', globalName:'Discord user',
+        avatarUrl:`https://cdn.discordapp.com/embed/avatars/${Number((BigInt(discordId) >> 22n) % 6n)}.png`};
+    }
+    req.session.save(()=>{});
   }
-
-  const c = findCustomer(email) || { email, balanceUsd: 0 };
   return res.json({
-    email: c.email || email,
-    balanceUsd: Number(c.balanceUsd || 0)
+    discordId,
+    email: customer.email || '',
+    balanceUsd: Number(customer.balanceUsd || 0),
+    ...req.session.customerProfile
   });
 });
-app.get('/api/customer/orders',(req,res)=>{
-  if(!req.session.customerEmail)return res.status(401).json({error:'Sign in required.'});
-  const email=req.session.customerEmail;
-  const rows=db.orders.filter(o=>String(o.email||'').toLowerCase()===email).sort((a,b)=>(b.createdAt||0)-(a.createdAt||0));
-  const customer=findCustomer(email);
-  const paid=rows.filter(o=>o.status==='paid');
-  res.json({
-    email,
-    balanceUsd:Number(customer.balanceUsd||0),
-    memberSince:customer.createdAt||rows[rows.length-1]?.createdAt||Date.now(),
-    totalOrders:rows.length,
-    paidOrders:paid.length,
-    spentUsd:Number(paid.reduce((sum,o)=>sum+Number(o.totalUsd||0),0).toFixed(2)),
-    orders:rows.slice(0,100).map(o=>({
-      id:o.id,status:o.status,totalUsd:Number(o.totalUsd||0),dueUsd:Number(o.dueUsd??o.totalUsd??0),
-      creditUsedUsd:Number(o.creditUsedUsd||0),paymentMethod:o.paymentMethod||'Litecoin (LTC)',
-      createdAt:o.createdAt,txid:o.txid||null,
-      items:(o.items||[]).map(i=>({name:i.name,qty:Number(i.qty)||1,unitUsd:Number(i.unitUsd)||0}))
+
+app.get('/api/customer/orders', (req, res) => {
+  const discordId = getActiveCustomerDiscordId(req);
+  if (!discordId) return res.status(401).json({ error: 'Customer session expired. Please sign in again.' });
+  const customer = findCustomerByDiscordId(discordId);
+  const linkedEmail = String(customer.email || '').toLowerCase();
+  const rows = db.orders.filter(o =>
+    String(o.customerDiscordId || '') === discordId ||
+    (!Object.prototype.hasOwnProperty.call(o, 'customerDiscordId') && String(o.discordId || '') === discordId) ||
+    (linkedEmail && String(o.email || '').toLowerCase() === linkedEmail)
+  ).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+  const paid = rows.filter(o => o.status === 'paid');
+  return res.json({
+    discordId,
+    email: customer.email || '',
+    balanceUsd: Number(customer.balanceUsd || 0),
+    memberSince: customer.createdAt || rows[rows.length - 1]?.createdAt || Date.now(),
+    totalOrders: rows.length,
+    paidOrders: paid.length,
+    spentUsd: Number(paid.reduce((sum, o) => sum + Number(o.totalUsd || 0), 0).toFixed(2)),
+    orders: rows.slice(0, 100).map(o => ({
+      id: o.id, status: o.status, totalUsd: Number(o.totalUsd || 0), dueUsd: Number(o.dueUsd ?? o.totalUsd ?? 0),
+      creditUsedUsd: Number(o.creditUsedUsd || 0), paymentMethod: o.paymentMethod || 'Litecoin (LTC)',
+      createdAt: o.createdAt, txid: o.txid || null,
+      items: (o.items || []).map(i => ({ name: i.name, qty: Number(i.qty) || 1, unitUsd: Number(i.unitUsd) || 0 }))
     }))
   });
 });
-app.post('/api/customer/logout',(req,res)=>{req.session.customerEmail=null;res.json({ok:true})});
+
+app.post('/api/customer/logout', (req, res) => {
+  delete req.session.customerDiscordId;
+  delete req.session.customerLoginAt;
+  delete req.session.customerUntil;
+  delete req.session.customerProfile;
+  req.session.save(err => err
+    ? res.status(500).json({error:'Could not end customer session.'})
+    : res.json({ok:true})
+  );
+});
 
 app.post('/api/notifications/subscribe',rateLimit({windowMs:60*60*1000,limit:5}), (req,res)=>{const email=String(req.body.email||'').trim().toLowerCase();if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)||email.length>254)return res.status(400).json({error:'Enter a valid email address.'});db.restockSubscribers=db.restockSubscribers||[];const existing=db.restockSubscribers.find(x=>x.email===email);if(existing){existing.active=true;existing.updatedAt=Date.now();saveDB();return res.json({ok:true,message:'You are subscribed to store updates.'});}db.restockSubscribers.push({id:crypto.randomUUID(),email,active:true,createdAt:Date.now()});saveDB();res.json({ok:true,message:'You are subscribed to store updates.'});});
 app.post('/api/notifications/unsubscribe',rateLimit({windowMs:60*60*1000,limit:10}), (req,res)=>{const email=String(req.body.email||'').trim().toLowerCase();const sub=(db.restockSubscribers||[]).find(x=>x.email===email);if(sub){sub.active=false;sub.updatedAt=Date.now();saveDB();}res.json({ok:true});});
@@ -826,15 +1287,103 @@ app.post('/api/vouches',rateLimit({windowMs:60*60*1000,limit:3}),(req,res)=>{
 });
 
 app.get('/api/admin/customers',admin,(req,res)=>{
-  const map=new Map(); for(const o of db.orders){const key=o.email||o.discordId||o.id;if(!map.has(key))map.set(key,{email:o.email||'',discordId:o.discordId||'',orders:0,spentUsd:0,lastOrder:o.createdAt});const c=map.get(key);c.orders++;if(o.status==='paid')c.spentUsd+=o.totalUsd;c.lastOrder=Math.max(c.lastOrder,o.createdAt)} for(const c of db.customers){const x=map.get(c.email)||{email:c.email,discordId:'',orders:0,spentUsd:0,lastOrder:c.createdAt};x.balanceUsd=Number(c.balanceUsd||0);map.set(c.email,x)} res.json([...map.values()].sort((a,b)=>b.lastOrder-a.lastOrder));
+  // Discord ID is the primary customer identity. Email remains optional metadata
+  // for checkout receipts and legacy orders, never the customer login key.
+  const byDiscord = new Map();
+  const emailToDiscord = new Map();
+
+  for (const c of db.customers || []) {
+    const id = validDiscordId(c.discordId) ? String(c.discordId) : '';
+    const email = String(c.email || '').trim().toLowerCase();
+    if (id && email) emailToDiscord.set(email, id);
+  }
+
+  const ensureRow = (discordId, email = '') => {
+    const id = validDiscordId(discordId) ? String(discordId) : '';
+    const normalizedEmail = String(email || '').trim().toLowerCase();
+    const key = id || (normalizedEmail ? `email:${normalizedEmail}` : '');
+    if (!key) return null;
+    if (!byDiscord.has(key)) {
+      byDiscord.set(key, {
+        discordId: id,
+        email: normalizedEmail,
+        orders: 0,
+        paidOrders: 0,
+        spentUsd: 0,
+        balanceUsd: 0,
+        lastOrder: 0,
+        createdAt: 0
+      });
+    }
+    const row = byDiscord.get(key);
+    if (!row.email && normalizedEmail) row.email = normalizedEmail;
+    if (!row.discordId && id) row.discordId = id;
+    return row;
+  };
+
+  for (const c of db.customers || []) {
+    const row = ensureRow(c.discordId, c.email);
+    if (!row) continue;
+    row.balanceUsd = Number(c.balanceUsd || 0);
+    row.createdAt = Number(c.createdAt || row.createdAt || 0);
+    row.lastOrder = Math.max(row.lastOrder, Number(c.updatedAt || c.createdAt || 0));
+  }
+
+  for (const o of db.orders || []) {
+    const email = String(o.email || '').trim().toLowerCase();
+    const linkedId = validDiscordId(o.customerDiscordId) ? o.customerDiscordId
+      : validDiscordId(o.discordId) ? o.discordId
+      : emailToDiscord.get(email) || '';
+    const row = ensureRow(linkedId, email);
+    if (!row) continue;
+    row.orders++;
+    if (o.status === 'paid') {
+      row.paidOrders++;
+      row.spentUsd += Number(o.totalUsd || 0);
+    }
+    row.lastOrder = Math.max(row.lastOrder, Number(o.createdAt || 0));
+  }
+
+  res.json([...byDiscord.values()]
+    .map(row => ({
+      ...row,
+      spentUsd: Number(row.spentUsd.toFixed(2)),
+      balanceUsd: Number(row.balanceUsd.toFixed(2)),
+      lastActivity: row.lastOrder || row.createdAt || 0
+    }))
+    .sort((a,b) => (b.lastActivity || 0) - (a.lastActivity || 0)));
 });
 
 app.post('/api/admin/customers/credit',admin,(req,res)=>{
-  const email=String(req.body.email||'').trim().toLowerCase(),amount=Number(req.body.amount),note=String(req.body.note||'Admin wallet credit').slice(0,180);
-  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)||!Number.isFinite(amount)||amount<=0||amount>10000)return res.status(400).json({error:'Enter a valid customer email and credit amount.'});
-  const c=findCustomer(email);c.balanceUsd=Number((Number(c.balanceUsd||0)+amount).toFixed(2));c.updatedAt=Date.now();saveDB();log('CUSTOMER BALANCE CREDIT',`${email} +$${amount.toFixed(2)} — ${note}`);res.json({ok:true,balanceUsd:c.balanceUsd});
+  const discordId = String(req.body.discordId || '').trim();
+  const amount = Number(req.body.amount);
+  const note = String(req.body.note || 'Admin wallet credit').trim().slice(0,180);
+  if (!validDiscordId(discordId) || !Number.isFinite(amount) || amount <= 0 || amount > 10000) {
+    return res.status(400).json({error:'Enter a valid customer Discord ID and credit amount.'});
+  }
+
+  const customer = findCustomerByDiscordId(discordId);
+  customer.balanceUsd = Number((Number(customer.balanceUsd || 0) + amount).toFixed(2));
+  customer.updatedAt = Date.now();
+  saveDB();
+  log('CUSTOMER BALANCE CREDIT',`Discord ID ${discordId} +$${amount.toFixed(2)} — ${note}`);
+  res.json({ok:true,discordId,balanceUsd:customer.balanceUsd});
 });
+
 app.get('/api/admin/vouches',admin,(req,res)=>res.json(db.vouches));
+app.post('/api/admin/vouches/sync-discord',admin,async(req,res)=>{
+  try {
+    const result = await syncDiscordFeedback();
+    res.json({ok:true,...result,lastSyncAt:feedbackSyncState.lastSyncAt,lastError:feedbackSyncState.lastError});
+  } catch(error) {
+    res.status(502).json({error:error.message || 'Could not sync Discord feedback.'});
+  }
+});
+app.get('/api/admin/vouches/sync-status',admin,(req,res)=>res.json({
+  channelId:String(process.env.DISCORD_FEEDBACK_CHANNEL_ID||''),
+  lastSyncAt:feedbackSyncState.lastSyncAt,
+  lastError:feedbackSyncState.lastError
+}));
 app.post('/api/admin/vouches',admin,(req,res)=>{
   const name=String(req.body.name||'Customer').trim().slice(0,50),rating=Number(req.body.rating),message=String(req.body.message||'').trim().slice(0,500);
   if(!name||!Number.isInteger(rating)||rating<1||rating>5||message.length<5)return res.status(400).json({error:'Enter customer name, rating and message.'});
@@ -854,7 +1403,7 @@ app.get('/invoice/:id', (req,res)=>{
   if(!o||!safeEq(o.accessHash,sha(req.query.token||'')))return res.status(404).send('Invoice not found');
   const safeHtml=v=>String(v??'').replace(/[&<>\"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;'}[c]));
   const requestBase=`${req.protocol}://${req.get('host')}`.replace(/\/$/,'');
-  const configuredLogo=String(db.settings.logoUrl||'/logo.webp').trim();
+  const configuredLogo=String(db.settings.logoUrl||'/logo.png').trim();
   const logo=/^https?:\/\//i.test(configuredLogo)?configuredLogo:`${requestBase}${configuredLogo.startsWith('/')?configuredLogo:`/${configuredLogo}`}`;
   const items=(o.items||[]).map(x=>`<tr><td><b>${safeHtml(x.name)}${x.optionName?' — '+safeHtml(x.optionName):''}</b><small>Quantity: ${Number(x.qty)||1}</small></td><td class="right">$${(Number(x.unitUsd)*Number(x.qty)).toFixed(2)}</td></tr>`).join('');
   const delivery=o.status==='paid'?(o.delivery||[]).map(x=>`<article class="delivery"><h3>${safeHtml(x.name)}</h3><pre>${safeHtml(x.content)}</pre></article>`).join(''):'';
