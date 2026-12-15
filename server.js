@@ -6,7 +6,7 @@ Object.assign(process.env, {
   PUBLIC_URL: 'https://ultraupstore.shop',
   SESSION_SECRET: 'ultraup_super_secret_key_change_me_2026',
 
-  DISCORD_BOT_TOKEN: 'MTU3MzAwOTcyMjczNzY5Njc4OA.GHDhNp.DHK3Aa9DLCJEfwDzChYgCPzel8kicb5O4GZxaQ',
+  DISCORD_BOT_TOKEN: 'MTU3MzAwOTcyMjczNzY5Njc4OA.G0MSZg.EvSaW9BT-PoHcHthTMuounLgc3kzidpjU_pk38',
   // Separate Discord servers for administrator and customer authentication.
   ADMIN_GUILD_ID: '1525732058771750923',
   CUSTOMER_GUILD_ID: '567489354931634196',
