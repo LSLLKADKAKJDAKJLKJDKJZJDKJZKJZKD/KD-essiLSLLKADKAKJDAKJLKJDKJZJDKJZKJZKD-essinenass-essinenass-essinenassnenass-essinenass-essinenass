@@ -1,11 +1,12 @@
-// ULTRA UP STORE configuration (reads secrets from environment variables).
 Object.assign(process.env, {
   PORT: process.env.PORT || '3000',
   NODE_ENV: process.env.NODE_ENV || 'production',
   PUBLIC_URL: process.env.PUBLIC_URL || 'https://ultraupstore.shop',
   SESSION_SECRET: process.env.SESSION_SECRET || 'CHANGE_THIS_LONG_RANDOM_SECRET_BEFORE_DEPLOY',
 
-  MONGODB_URI: process.env.MONGODB_URI || '',
+  MONGODB_URI:
+    process.env.MONGODB_URI ||
+    'mongodb://uncharted:yessine2008@ac-5wkql4a-shard-00-00.uegs5mp.mongodb.net:27017,ac-5wkql4a-shard-00-01.uegs5mp.mongodb.net:27017,ac-5wkql4a-shard-00-02.uegs5mp.mongodb.net:27017/?ssl=true&replicaSet=atlas-14g1as-shard-0&authSource=admin',
   MONGODB_DB_NAME: process.env.MONGODB_DB_NAME || 'ultra_up_store',
 
   DISCORD_BOT_TOKEN: process.env.DISCORD_BOT_TOKEN || '',
@@ -120,18 +121,19 @@ async function ensureMongo() {
   mongoReadyPromise = (async () => {
     const client = new MongoClient(uri);
     await client.connect();
-    const dbName = String(process.env.MONGODB_DB_NAME || 'ultra_up_store').trim() || 'ultra_up_store';
-    const database = client.db(dbName);
-    const sCol = database.collection('store');
-    const oCol = database.collection('otps');
+const dbName = String(process.env.MONGODB_DB_NAME || 'ultra_up_store').trim() || 'ultra_up_store';
+const database = client.db(dbName);
+const sCol = database.collection('store');
+const oCol = database.collection('otps');
 
-    // Auto-delete expired OTP documents via MongoDB TTL index
-    await oCol.createIndex({ expiresAt: 1 }, { expireAfterSeconds: 0 }).catch(() => {});
+await oCol.createIndex({ expiresAt: 1 }, { expireAfterSeconds: 0 }).catch(() => {});
 
-    mongoClient = client;
-    mongoDb = database;
-    storeCollection = sCol;
-    otpCollection = oCol;
+mongoClient = client;
+mongoDb = database;
+storeCollection = sCol;
+otpCollection = oCol;
+
+console.log(`[MongoDB] Connected successfully to "${dbName}"! Store ready.`);
 
     const doc = await sCol.findOne({ _id: 'main_store' });
     if (doc) {
