@@ -168,11 +168,17 @@ class DurableSessionStore extends session.Store {
   clear(cb) { fs.readdir(sessionDir, (err, files) => { if (err) return cb && cb(err); Promise.all(files.filter(f=>f.endsWith('.json')).map(f=>fs.promises.unlink(path.join(sessionDir,f)).catch(()=>{}))).then(()=>cb&&cb(null)); }); }
 }
 app.use(session({
-  store: new DurableSessionStore(),
   name: 'ultra_store_session',
   secret: process.env.SESSION_SECRET || 'CHANGE_THIS_LONG_RANDOM_SECRET_BEFORE_DEPLOY',
-  resave: false, saveUninitialized: false, rolling: true,
-  cookie: { httpOnly: true, sameSite: 'lax', secure: process.env.NODE_ENV === 'production', maxAge: 30 * 24 * 60 * 60 * 1000 }
+  resave: false,
+  saveUninitialized: false,
+  rolling: true,
+  cookie: {
+    httpOnly: true,
+    sameSite: 'lax',
+    secure: process.env.NODE_ENV === 'production',
+    maxAge: 30 * 24 * 60 * 60 * 1000
+  }
 }));
 app.use('/api/admin', rateLimit({ windowMs: 15*60*1000, limit: 100, standardHeaders: true, legacyHeaders: false }));
 app.use(express.static(path.join(ROOT, 'public'), { dotfiles: 'deny' }));
