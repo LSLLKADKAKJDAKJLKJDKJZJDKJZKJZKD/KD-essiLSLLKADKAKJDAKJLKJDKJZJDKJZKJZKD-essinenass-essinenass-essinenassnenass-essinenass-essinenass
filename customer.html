@@ -1,0 +1,597 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#050a12">
+<title>My Account | ULTRA UP STORE</title><link rel="icon" href="/logo.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#061317;
+  --panel:#0d2229;
+  --panel2:#122d36;
+  --line:rgba(166,242,248,.18);
+  --line2:rgba(196,250,255,.38);
+  --muted:#94b7bf;
+  --text:#f5feff;
+  --cyan:#5be6ef;
+  --blue:#9beff6;
+  --green:#9cf5d0;
+  --red:#ff9c9c;
+  --shadow:0 24px 80px rgba(1,10,14,.72);
+}
+
+*{box-sizing:border-box}
+html{scrollbar-color:#5be6ef #07161b;scrollbar-width:thin}
+::-webkit-scrollbar{width:9px;height:9px}
+::-webkit-scrollbar-track{background:#07161b;border-left:1px solid #183a43}
+::-webkit-scrollbar-thumb{background:linear-gradient(180deg,#bdf8fc,#39c7d4);border:2px solid #07161b;border-radius:20px}
+::-webkit-scrollbar-thumb:hover{background:#e8feff}
+
+body{
+  margin:0;
+  min-height:100vh;
+  position:relative;
+  background:
+    radial-gradient(ellipse at 14% 12%,rgba(94,194,205,.28) 0,transparent 42%),
+    radial-gradient(ellipse at 88% 20%,rgba(148,231,238,.22) 0,transparent 38%),
+    radial-gradient(ellipse at 50% 90%,rgba(34,104,116,.32) 0,transparent 48%),
+    linear-gradient(155deg,#07181d 0%,#0c232a 55%,#061317 100%);
+  background-attachment:fixed;
+  color:var(--text);
+  font-family:Manrope,Arial,sans-serif;
+  overflow-x:hidden;
+}
+
+/* Subtle Frosted Ice Grid */
+body:before{
+  content:"";
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:-1;
+  opacity:.17;
+  background-image:
+    linear-gradient(rgba(166,242,248,.11) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(166,242,248,.11) 1px,transparent 1px);
+  background-size:48px 48px;
+  mask-image:linear-gradient(to bottom,#000,transparent 92%);
+}
+
+/* Gentle Falling Snowflakes Overlay */
+body:after{
+  content:"";
+  position:fixed;
+  inset:-120px 0 0 0;
+  z-index:20;
+  pointer-events:none;
+  opacity:.6;
+  background-image:
+    radial-gradient(2.4px 2.4px at 45px 65px,#ffffff 65%,transparent 70%),
+    radial-gradient(1.8px 1.8px at 165px 150px,#d8fdff 65%,transparent 70%),
+    radial-gradient(3.2px 3.2px at 285px 100px,rgba(255,255,255,.9) 55%,transparent 72%),
+    radial-gradient(1.7px 1.7px at 110px 280px,#b8f5fa 65%,transparent 70%),
+    radial-gradient(2.6px 2.6px at 230px 345px,#e6feff 60%,transparent 72%);
+  background-size:380px 380px;
+  animation:portalSnow 15s linear infinite;
+}
+@keyframes portalSnow{
+  0%{transform:translate3d(0,-120px,0)}
+  50%{transform:translate3d(22px,135px,0)}
+  100%{transform:translate3d(-12px,380px,0)}
+}
+
+a{color:inherit;text-decoration:none}
+button,input{font:inherit}
+.hidden{display:none!important}
+
+/* Frosted Topbar */
+.topbar{
+  height:76px;
+  border-bottom:1px solid var(--line);
+  background:rgba(8,22,27,.76);
+  backdrop-filter:blur(22px) saturate(135%);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 max(28px,calc((100vw - 1260px)/2));
+  position:sticky;
+  top:0;
+  z-index:5;
+  box-shadow:0 10px 35px rgba(2,10,13,.45);
+}
+.brand{display:flex;align-items:center;gap:12px;font-weight:900;letter-spacing:2px;font-size:13px;color:#f3feff}
+.brand img{width:42px;height:42px;border-radius:13px;object-fit:cover;border:1px solid rgba(203,251,255,.45);box-shadow:0 0 24px rgba(154,248,255,.35)}
+.brand span{color:var(--cyan)}
+.top-actions{display:flex;align-items:center;gap:10px}
+
+/* Snow-Capped Glacial Buttons */
+.btn{
+  border:1px solid rgba(255,255,255,.55);
+  background:linear-gradient(180deg,#ffffff 0%,#ccf9fc 42%,#5be6ef 100%);
+  color:#04181d;
+  padding:12px 18px;
+  border-radius:12px;
+  font-size:12px;
+  font-weight:900;
+  letter-spacing:.4px;
+  cursor:pointer;
+  box-shadow:0 8px 26px rgba(91,230,239,.25),inset 0 1px 1px #ffffff;
+  transition:.2s;
+}
+.btn:hover{transform:translateY(-2px);filter:brightness(1.07);box-shadow:0 14px 34px rgba(154,248,255,.4)}
+.btn.ghost{
+  background:rgba(16,42,50,.82);
+  border-color:var(--line2);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.14);
+  color:#e6feff;
+}
+.btn.ghost:hover{background:rgba(25,62,73,.95);border-color:#ffffff}
+.btn:disabled{opacity:.55;cursor:wait;transform:none}
+
+.wrap{width:min(1240px,calc(100% - 40px));margin:36px auto 70px}
+
+/* Frosted Auth / Login Shell */
+.login-shell{
+  min-height:650px;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  border:1px solid var(--line2);
+  border-top:2px solid rgba(255,255,255,.62);
+  border-radius:28px;
+  overflow:hidden;
+  background:linear-gradient(135deg,rgba(18,45,53,.9),rgba(10,25,31,.95) 52%,rgba(14,38,46,.92));
+  backdrop-filter:blur(16px);
+  box-shadow:var(--shadow),0 0 60px rgba(154,248,255,.12);
+  position:relative;
+}
+.login-shell:after{
+  content:"";
+  position:absolute;
+  inset:0 0 0 50%;
+  background:
+    radial-gradient(circle at 70% 22%,rgba(154,248,255,.28),transparent 46%),
+    linear-gradient(135deg,rgba(31,79,92,.72),rgba(9,24,30,.92));
+  border-left:1px solid rgba(186,248,255,.18);
+  pointer-events:none;
+}
+.login-left{padding:64px 7%;display:flex;flex-direction:column;justify-content:center;position:relative;z-index:1}
+.eyebrow{color:#baf8fc;font-size:11px;letter-spacing:2px;font-weight:900}
+.login-left h1{
+  font-size:clamp(34px,4vw,54px);
+  letter-spacing:-2px;
+  line-height:1.08;
+  margin:20px 0 12px;
+  background:linear-gradient(180deg,#ffffff 38%,#a7f0f6 100%);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+}
+.lead{color:#9ec0c7;font-size:14px;line-height:1.8;max-width:480px}
+.form-area{margin-top:34px;max-width:490px}
+.label{display:block;font-size:11px;font-weight:900;letter-spacing:1.1px;color:#dffcff;margin-bottom:10px}
+.input{
+  width:100%;
+  border:1px solid rgba(173,243,250,.28);
+  background:#08181e;
+  color:white;
+  border-radius:14px;
+  padding:17px 18px;
+  outline:none;
+  font-size:14px;
+  transition:.2s;
+}
+.input:focus{border-color:#ffffff;box-shadow:0 0 0 4px rgba(164,248,255,.18)}
+.wide{width:100%;margin-top:17px;padding:17px}
+.hint{font-size:12px;color:#93b6be;line-height:1.7;margin:14px 0 0}
+.error{color:var(--red);font-size:12px;min-height:20px;margin-top:12px}
+
+.login-right{position:relative;z-index:1;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:48px}
+.logo-orbit{
+  width:230px;
+  height:230px;
+  border-radius:38px;
+  display:grid;
+  place-items:center;
+  position:relative;
+  background:linear-gradient(145deg,rgba(255,255,255,.16),rgba(154,248,255,.04));
+  border:1px solid rgba(215,252,255,.45);
+  box-shadow:0 25px 80px rgba(2,12,16,.75),inset 0 0 45px rgba(164,248,255,.22);
+  transform:rotate(-7deg);
+  animation:float 6s ease-in-out infinite;
+}
+.logo-orbit:before,.logo-orbit:after{content:"";position:absolute;inset:18px;border:1px solid rgba(215,252,255,.4);border-radius:34px;transform:rotate(13deg)}
+.logo-orbit:after{inset:-20px;transform:rotate(-10deg);border-color:rgba(186,248,255,.28)}
+.logo-orbit img{width:116px;height:116px;object-fit:cover;border-radius:30px;border:1px solid rgba(255,255,255,.5);box-shadow:0 0 45px rgba(154,248,255,.55);transform:rotate(7deg)}
+.benefits{list-style:none;padding:0;margin:70px 0 0;display:grid;gap:18px;color:#ecfeff;font-size:13px;font-weight:800}
+.benefits li:before{content:"✓";display:inline-grid;place-items:center;width:21px;height:21px;border-radius:50%;background:rgba(215,252,255,.26);border:1px solid rgba(255,255,255,.45);color:#ffffff;margin-right:12px}
+.code-box{font-size:26px;letter-spacing:13px;text-align:center;font-weight:900}
+.back-link{border:0;background:none;color:#baf8fc;font-size:12px;font-weight:800;cursor:pointer;padding:0;margin-top:18px}
+.back-link:hover{color:#ffffff;text-decoration:underline}
+
+/* Customer Dashboard & Frosted Cards */
+.dashboard{display:grid;grid-template-columns:250px 1fr;gap:26px}
+.sidebar,.card{
+  background:linear-gradient(150deg,rgba(17,43,51,.88),rgba(9,23,28,.94));
+  backdrop-filter:blur(14px);
+  border:1px solid var(--line);
+  border-top:2px solid rgba(255,255,255,.48);
+  border-radius:22px;
+  box-shadow:0 16px 50px rgba(2,10,14,.5);
+}
+.sidebar{padding:20px;height:max-content;position:sticky;top:98px}
+.profile{display:flex;align-items:center;gap:12px;padding:6px 2px 20px;border-bottom:1px solid var(--line)}
+.avatar{
+  width:44px;
+  height:44px;
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  background:linear-gradient(180deg,#ffffff,#6cecf5);
+  color:#04181d;
+  font-size:17px;
+  font-weight:900;
+  box-shadow:0 0 22px rgba(154,248,255,.4);
+}
+.profile b{font-size:12px;display:block;max-width:155px;overflow:hidden;text-overflow:ellipsis;color:#f3feff}
+.profile small{color:var(--muted);font-size:10px}
+.nav-label{font-size:9px;letter-spacing:1.6px;color:#789fa8;font-weight:900;margin:23px 8px 9px}
+.side-link{
+  width:100%;
+  padding:13px 12px;
+  border:1px solid transparent;
+  background:none;
+  color:#9dc0c7;
+  text-align:left;
+  border-radius:11px;
+  cursor:pointer;
+  font-size:12px;
+  font-weight:800;
+  margin:3px 0;
+  transition:.2s;
+}
+.side-link:hover,.side-link.active{
+  background:linear-gradient(90deg,rgba(26,68,79,.88),rgba(13,34,40,.92));
+  border-color:rgba(196,250,255,.35);
+  color:#ffffff;
+  box-shadow:0 0 20px rgba(154,248,255,.14);
+}
+
+.main{min-width:0}
+.welcome{
+  padding:27px 30px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:20px;
+  background:
+    radial-gradient(circle at 90% 20%,rgba(142,242,250,.28),transparent 42%),
+    linear-gradient(115deg,rgba(21,54,64,.92),rgba(12,31,37,.95));
+  border-color:var(--line2);
+}
+.welcome h1{margin:7px 0 3px;font-size:32px;letter-spacing:-1.3px;color:#ffffff}
+.welcome p{margin:0;color:#9ec0c7;font-size:12px}
+.welcome .avatar{width:64px;height:64px;font-size:24px;flex:none}
+
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:18px 0}
+.stat{padding:19px}
+.stat .slabel{font-size:9px;color:var(--muted);letter-spacing:1px;font-weight:900}
+.stat strong{display:block;font-size:24px;margin-top:7px;letter-spacing:-.8px;color:#ffffff}
+.stat .symbol{float:right;width:35px;height:35px;border:1px solid rgba(196,250,255,.35);background:rgba(24,62,72,.85);border-radius:11px;display:grid;place-items:center;color:#e4feff}
+
+.section-card{padding:24px;margin-top:17px}
+.section-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px}
+.section-head h2{font-size:15px;margin:0;color:#f3feff}
+.section-head span{font-size:10px;color:var(--muted)}
+
+/* Orders & Status Badges */
+.order{padding:17px;border:1px solid rgba(173,243,250,.2);border-radius:15px;background:rgba(9,24,30,.85);margin:10px 0}
+.order-top{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
+.order-id{font-size:11px;font-weight:900;overflow-wrap:anywhere;color:#f2feff}
+.status{padding:6px 10px;border-radius:20px;font-size:9px;font-weight:900;letter-spacing:.7px;text-transform:uppercase}
+.status.paid{background:rgba(18,62,51,.85);color:#9cf5d0;border:1px solid rgba(156,245,208,.4)}
+.status.pending{background:rgba(73,56,25,.85);color:#ffd98e;border:1px solid rgba(255,217,142,.4)}
+.status.failed{background:rgba(73,31,42,.85);color:#ff9c9c;border:1px solid rgba(255,156,156,.4)}
+.order-items{color:#b3d2d9;font-size:11px;line-height:1.8;margin:12px 0}
+.order-foot{display:flex;justify-content:space-between;align-items:center;border-top:1px solid rgba(173,243,250,.15);padding-top:12px;color:var(--muted);font-size:10px}
+.order-foot strong{color:#ffffff;font-size:14px}
+.empty{padding:32px;text-align:center;color:var(--muted);font-size:12px;border:1px dashed rgba(173,243,250,.32);border-radius:15px}
+
+/* Balance Card */
+.balance-card{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:20px;
+  padding:26px;
+  background:
+    radial-gradient(circle at 85% 0,rgba(142,242,250,.26),transparent 44%),
+    linear-gradient(120deg,rgba(19,50,59,.92),rgba(10,25,31,.95));
+}
+.balance-card strong{display:block;font-size:38px;margin-top:8px;color:#ffffff;text-shadow:0 0 22px rgba(154,248,255,.35)}
+.muted{color:var(--muted);font-size:11px}
+
+.toast{
+  position:fixed;
+  bottom:24px;
+  left:50%;
+  transform:translateX(-50%);
+  padding:13px 18px;
+  background:rgba(18,50,59,.94);
+  backdrop-filter:blur(12px);
+  border:1px solid rgba(215,252,255,.55);
+  border-radius:12px;
+  color:#f2feff;
+  font-size:12px;
+  z-index:25;
+  box-shadow:var(--shadow);
+}
+
+@keyframes float{
+  0%,100%{transform:translateY(0) rotate(-7deg)}
+  50%{transform:translateY(-12px) rotate(-4deg)}
+}
+
+/* Responsive Breakpoints */
+@media(max-width:900px){
+  .login-shell{grid-template-columns:1fr}
+  .login-shell:after{inset:48% 0 0;border-left:0;border-top:1px solid rgba(186,248,255,.18)}
+  .login-right{padding:35px 20px 45px}
+  .logo-orbit{width:150px;height:150px;border-radius:28px}
+  .logo-orbit img{width:80px;height:80px}
+  .benefits{margin-top:38px;gap:12px}
+  .dashboard{grid-template-columns:1fr}
+  .sidebar{position:static;display:flex;align-items:center;gap:5px;overflow:auto;padding:10px}
+  .profile,.nav-label{display:none}
+  .side-link{white-space:nowrap;width:auto;margin:0}
+  .stats{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:560px){
+  .topbar{height:66px;padding:0 16px}
+  .wrap{width:calc(100% - 24px);margin:18px auto 40px}
+  .login-left{padding:38px 24px}
+  .login-left h1{font-size:36px}
+  .login-right{padding:30px 15px}
+  .stats{gap:9px}
+  .stat{padding:14px}
+  .stat strong{font-size:20px}
+  .welcome{padding:22px;align-items:flex-start}
+  .welcome h1{font-size:25px}
+  .welcome .avatar{width:48px;height:48px}
+  .section-card{padding:16px}
+  .balance-card{align-items:flex-start;flex-direction:column}
+  .top-actions .btn{padding:10px 12px}
+}
+/* Logged-in Discord profile avatars */
+.avatar{overflow:hidden;display:flex;align-items:center;justify-content:center;flex:0 0 auto}
+.avatar img{display:block;width:100%;height:100%;object-fit:cover;border-radius:inherit}
+</style></head>
+<body>
+<header class="topbar"><a class="brand" href="/"><img src="/logo.png" alt="ULTRA UP"><span>ULTRA UP <span>STORE</span></span></a><div class="top-actions"><a class="btn ghost" href="/">BACK TO STORE</a></div></header>
+<main class="wrap">
+<section id="loginView" class="login-shell hidden"><div class="login-left"><div class="eyebrow">ULTRA UP / CUSTOMER PORTAL</div><div id="discordStep"><h1>Welcome<br>back.</h1><p class="lead">Sign in with your Discord account to manage your orders, track deliveries and access your store balance.</p><div class="form-area"><label class="label" for="loginDiscordId">DISCORD USER ID</label><input class="input" id="loginDiscordId" type="text" inputmode="numeric" autocomplete="off" maxlength="20" placeholder="Enter your Discord User ID"><button class="btn wide" id="sendCodeBtn" onclick="requestCode()">CONTINUE <span style="font-size:17px;margin-left:8px">→</span></button><p class="hint">You must be a member of our Discord server. We will send a secure one-time code to your Discord DMs.</p></div></div><div id="codeStep" class="hidden"><h1>Check your<br>Discord DMs.</h1><p class="lead">A 6-digit verification code has been sent to your Discord account. Enter it below to securely access your account.</p><div class="form-area"><label class="label" for="loginCode">ONE-TIME PASSWORD</label><input class="input code-box" id="loginCode" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="000000"><button class="btn wide" id="verifyBtn" onclick="verifyCode()">VERIFY & OPEN DASHBOARD <span style="font-size:17px;margin-left:8px">→</span></button><button class="back-link" onclick="backToDiscord()">← USE A DIFFERENT DISCORD ID</button><p class="hint">For your security, this code expires in 5 minutes.</p></div></div><div class="error" id="loginError" role="alert"></div></div><div class="login-right"><div class="logo-orbit"><img src="/logo.png" alt="ULTRA UP STORE logo"></div><ul class="benefits"><li>Track every order in one place</li><li>Access your store balance</li><li>View payment and delivery status</li></ul></div></section>
+<section id="dashboardView" class="dashboard hidden"><aside class="sidebar"><div class="profile"><div class="avatar" id="sideAvatar">U</div><div><b id="sideDiscordId">Customer account</b><small>ULTRA UP MEMBER</small></div></div><div class="nav-label">ACCOUNT</div><button class="side-link active" data-tab="overview" onclick="showTab('overview')">▦ &nbsp; Dashboard</button><button class="side-link" data-tab="orders" onclick="showTab('orders')">◇ &nbsp; My Orders</button><div class="nav-label">BILLING</div><button class="side-link" data-tab="balance" onclick="showTab('balance')">▤ &nbsp; Store Balance</button><div class="nav-label">STORE</div><a class="side-link" href="/#products" style="display:block">⌕ &nbsp; Browse Catalogue</a><button class="side-link" onclick="logout()">↪ &nbsp; Sign Out</button></aside><div class="main"><section class="card welcome"><div><div class="eyebrow">GREAT TO SEE YOU</div><h1>Welcome back</h1><p id="welcomeDiscordId">Your ULTRA UP account</p></div><div style="display:flex;align-items:center;gap:16px"><div class="avatar" id="mainAvatar">U</div><a href="/#products" class="btn">VIEW CATALOGUE</a></div></section><div id="overviewTab"><section class="stats"><article class="card stat"><span class="symbol">$</span><div class="slabel">TOTAL SPENT</div><strong id="spentStat">$0.00</strong></article><article class="card stat"><span class="symbol">◷</span><div class="slabel">MEMBER SINCE</div><strong id="memberStat" style="font-size:17px">—</strong></article><article class="card stat"><span class="symbol">▤</span><div class="slabel">TOTAL ORDERS</div><strong id="ordersStat">0</strong></article><article class="card stat"><span class="symbol">◇</span><div class="slabel">ACCOUNT BALANCE</div><strong id="balanceStat">$0.00</strong></article></section><section class="card section-card"><div class="section-head"><h2>LATEST ORDER</h2><button class="side-link" style="width:auto;margin:0" onclick="showTab('orders')">VIEW ALL →</button></div><div id="latestOrder"><div class="empty">Your completed purchases and active orders will appear here.</div></div></section><section class="card section-card"><div class="section-head"><h2>QUICK ACTIONS</h2><span>YOUR STORE SHORTCUTS</span></div><div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn ghost" href="/#products">BROWSE PRODUCTS</a><button class="btn ghost" onclick="showTab('balance')">VIEW BALANCE</button><button class="btn ghost" onclick="refreshDashboard(true)">REFRESH ACCOUNT</button></div></section></div><section id="ordersTab" class="card section-card hidden"><div class="section-head"><h2>ORDER HISTORY</h2><span id="orderCount">0 ORDERS</span></div><div id="ordersList"><div class="empty">Loading orders...</div></div></section><section id="balanceTab" class="card section-card hidden"><div class="section-head"><h2>STORE BALANCE</h2><span>ACCOUNT CREDIT</span></div><div class="balance-card card"><div><div class="eyebrow">AVAILABLE STORE BALANCE</div><strong id="balanceLarge">$0.00</strong><p class="muted">Your balance is managed securely by ULTRA UP STORE support.</p></div><div class="avatar" style="width:62px;height:62px;font-size:25px">$</div></div><p class="hint">Your available balance can be applied during checkout while signed in with this Discord account.</p></section></div></section>
+</main><div id="toast" class="toast hidden"></div>
+<script>
+const $ = id => document.getElementById(id);
+let customerData = null;
+let isCustomerLoggedIn = false;
+let toastTimer = null;
+const isDashboard = location.pathname.includes('/customer/dashboard');
+
+function notify(message) {
+  const el = $('toast');
+  el.textContent = message;
+  el.classList.remove('hidden');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.add('hidden'), 3200);
+}
+
+function showError(message) {
+  $('loginError').textContent = message || '';
+}
+
+async function api(url, options = {}) {
+  const r = await fetch(url, {
+    credentials: 'include',
+    ...options,
+    headers: { 'Content-Type': 'application/json', ...(options.headers || {}) }
+  });
+  const d = await r.json().catch(() => ({ error: 'Unexpected server response.' }));
+  if (!r.ok) {
+    const err = new Error(d.error || 'Request failed.');
+    err.status = r.status;
+    throw err;
+  }
+  return d;
+}
+
+function showLogin() {
+  $('loginView').classList.remove('hidden');
+  $('dashboardView').classList.add('hidden');
+}
+
+function showDashboard() {
+  $('dashboardView').classList.remove('hidden');
+  $('loginView').classList.add('hidden');
+}
+
+async function requestCode() {
+  const discordId = $('loginDiscordId').value.trim();
+  showError('');
+  if (!/^\d{17,20}$/.test(discordId)) {
+    showError('Enter a valid Discord User ID (17–20 digits).');
+    return;
+  }
+  const b = $('sendCodeBtn');
+  b.disabled = true;
+  b.textContent = 'CHECKING SERVER & SENDING...';
+  try {
+    await api('/api/customer/request-code', {
+      method: 'POST',
+      body: JSON.stringify({ discordId })
+    });
+    $('discordStep').classList.add('hidden');
+    $('codeStep').classList.remove('hidden');
+    $('loginCode').value = '';
+    $('loginCode').focus();
+  } catch (e) {
+    showError(e.message);
+  } finally {
+    b.disabled = false;
+    b.innerHTML = 'CONTINUE <span style="font-size:17px;margin-left:8px">→</span>';
+  }
+}
+
+function backToDiscord() {
+  $('codeStep').classList.add('hidden');
+  $('discordStep').classList.remove('hidden');
+  showError('');
+}
+
+async function verifyCode() {
+  const discordId = $('loginDiscordId').value.trim();
+  const code = $('loginCode').value.trim();
+  showError('');
+  if (!/^\d{6}$/.test(code)) {
+    showError('Enter the 6-digit code from your Discord DMs.');
+    return;
+  }
+  const b = $('verifyBtn');
+  b.disabled = true;
+  b.textContent = 'VERIFYING...';
+  try {
+    await api('/api/customer/verify-code', {
+      method: 'POST',
+      body: JSON.stringify({ discordId, code })
+    });
+    location.replace('/customer/dashboard');
+  } catch (e) {
+    showError(e.message);
+  } finally {
+    b.disabled = false;
+    b.innerHTML = 'VERIFY & OPEN DASHBOARD <span style="font-size:17px;margin-left:8px">→</span>';
+  }
+}
+
+function money(n) {
+  return '$' + Number(n || 0).toFixed(2);
+}
+
+function date(v) {
+  return v
+    ? new Date(v).toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' })
+    : '—';
+}
+
+function escapeHtml(v) {
+  return String(v ?? '').replace(/[&<>"']/g, c => ({
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+  }[c]));
+}
+
+function orderCard(o) {
+  const state = String(o.status || 'pending').toLowerCase();
+  const cls = state === 'paid' ? 'paid' : state.includes('fail') ? 'failed' : 'pending';
+  const names = (o.items || [])
+    .map(i => `${escapeHtml(i.name || 'Item')} × ${Number(i.qty) || 1}`)
+    .join('<br>') || 'Digital product order';
+  return `<article class="order">
+    <div class="order-top">
+      <div class="order-id">ORDER #${escapeHtml(o.id)}</div>
+      <span class="status ${cls}">${escapeHtml(state.replaceAll('_', ' '))}</span>
+    </div>
+    <div class="order-items">${names}</div>
+    <div class="order-foot">
+      <span>${date(o.createdAt)} · ${escapeHtml(o.paymentMethod || 'Litecoin')}</span>
+      <strong>${money(o.totalUsd)}</strong>
+    </div>
+  </article>`;
+}
+
+async function refreshDashboard(showToast = false) {
+  try {
+    const [d, profile] = await Promise.all([
+      api('/api/customer/orders'),
+      api('/api/customer/me').catch(() => ({}))
+    ]);
+    customerData = d;
+    isCustomerLoggedIn = true;
+
+    const discordName = profile.globalName || profile.username || 'Discord member';
+    const avatarUrl = profile.avatarUrl || '';
+    const avatarMarkup = avatarUrl
+      ? `<img src="${escapeHtml(avatarUrl)}" alt="Discord avatar" referrerpolicy="no-referrer" loading="eager">`
+      : 'D';
+
+    $('sideAvatar').innerHTML = avatarMarkup;
+    $('mainAvatar').innerHTML = avatarMarkup;
+    $('sideDiscordId').textContent = discordName;
+    $('welcomeDiscordId').textContent = `@${profile.username || discordName} · Discord ID: ${d.discordId}`;
+    $('sideAvatar').title = discordName;
+    $('mainAvatar').title = discordName;
+    $('spentStat').textContent = money(d.spentUsd);
+    $('memberStat').textContent = date(d.memberSince);
+    $('ordersStat').textContent = d.totalOrders;
+    $('balanceStat').textContent = money(d.balanceUsd);
+    $('balanceLarge').textContent = money(d.balanceUsd);
+    $('orderCount').textContent = `${d.totalOrders} ORDERS`;
+    $('latestOrder').innerHTML = d.orders.length
+      ? orderCard(d.orders[0])
+      : '<div class="empty">No orders yet. Your first purchase will show up here.</div>';
+    $('ordersList').innerHTML = d.orders.length
+      ? d.orders.map(orderCard).join('')
+      : '<div class="empty">No orders yet. Browse the catalogue to make your first purchase.</div>';
+    if (showToast) notify('Account refreshed.');
+  } catch (e) {
+    if (e.status === 401) {
+      isCustomerLoggedIn = false;
+      if (isDashboard) location.replace('/customer/login');
+      else showLogin();
+    } else if (showToast) {
+      notify('Could not refresh account right now.');
+    }
+  }
+}
+
+function showTab(name) {
+  ['overview', 'orders', 'balance'].forEach(x => $(x + 'Tab').classList.toggle('hidden', x !== name));
+  document.querySelectorAll('.side-link[data-tab]').forEach(x => x.classList.toggle('active', x.dataset.tab === name));
+}
+
+async function logout() {
+  isCustomerLoggedIn = false;
+  try {
+    await fetch('/api/customer/logout', { method: 'POST', credentials: 'include' });
+  } finally {
+    window.location.replace('/customer/login');
+  }
+}
+
+(async () => {
+  if (isDashboard) {
+    showDashboard();
+    await refreshDashboard(false);
+  } else {
+    try {
+      const r = await fetch('/api/customer/me', { credentials: 'include' });
+      if (r.ok) {
+        location.replace('/customer/dashboard');
+        return;
+      }
+    } catch {}
+    showLogin();
+  }
+})();
+
+$('loginCode').addEventListener('input', e => {
+  e.target.value = e.target.value.replace(/\D/g, '').slice(0, 6);
+  if (e.target.value.length === 6) verifyCode();
+});
+$('loginDiscordId').addEventListener('keydown', e => {
+  if (e.key === 'Enter') requestCode();
+});
+$('loginCode').addEventListener('keydown', e => {
+  if (e.key === 'Enter') verifyCode();
+});
+</script>
+</body>
+</html>
