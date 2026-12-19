@@ -36,8 +36,8 @@ const crypto = require('crypto');
 const fs = require('fs');
 const path = require('path');
 const { MongoClient } = require('mongodb');
-const MongoStore = require('connect-mongo');
-
+const MongoStoreModule = require('connect-mongo');
+const MongoStore = MongoStoreModule.default || MongoStoreModule;
 const app = express();
 const PORT = Number(process.env.PORT || 3000);
 const ROOT = __dirname;
