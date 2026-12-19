@@ -36,6 +36,7 @@ const crypto = require('crypto');
 const fs = require('fs');
 const path = require('path');
 const { MongoClient } = require('mongodb');
+const MongoStore = require('connect-mongo');
 
 const app = express();
 const PORT = Number(process.env.PORT || 3000);
@@ -383,18 +384,37 @@ app.use('/api', async (req, res, next) => {
   }
 });
 
-// Safe session middleware for Vercel (avoids read-only filesystem EROFS)
+// Persistent MongoDB-backed sessions.
+// The default express-session MemoryStore loses sessions on serverless cold starts
+// and when requests are handled by different instances.
+const SESSION_TTL_MS = 30 * 24 * 60 * 60 * 1000;
+const sessionSecret = String(process.env.SESSION_SECRET || '').trim();
+
+if (!sessionSecret || sessionSecret === 'CHANGE_THIS_LONG_RANDOM_SECRET_BEFORE_DEPLOY') {
+  console.warn('[SESSION] Set a long, stable SESSION_SECRET in production.');
+}
+
+const sessionStore = MongoStore.create({
+  mongoUrl: String(process.env.MONGODB_URI || '').trim(),
+  dbName: String(process.env.MONGODB_DB_NAME || 'ultra_up_store').trim() || 'ultra_up_store',
+  collectionName: 'sessions',
+  ttl: Math.floor(SESSION_TTL_MS / 1000),
+  autoRemove: 'native'
+});
+
 app.use(session({
   name: 'ultra_store_session',
-  secret: process.env.SESSION_SECRET || 'CHANGE_THIS_LONG_RANDOM_SECRET_BEFORE_DEPLOY',
+  secret: sessionSecret || 'CHANGE_THIS_LONG_RANDOM_SECRET_BEFORE_DEPLOY',
+  store: sessionStore,
   resave: false,
   saveUninitialized: false,
   rolling: true,
+  proxy: true,
   cookie: {
     httpOnly: true,
     sameSite: 'lax',
     secure: process.env.NODE_ENV === 'production',
-    maxAge: 30 * 24 * 60 * 60 * 1000
+    maxAge: SESSION_TTL_MS
   }
 }));
 
