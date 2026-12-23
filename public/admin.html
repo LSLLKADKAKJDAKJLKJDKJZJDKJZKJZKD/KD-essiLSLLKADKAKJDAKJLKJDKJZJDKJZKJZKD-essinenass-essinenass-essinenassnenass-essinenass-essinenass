@@ -1,385 +1,95 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#05090c"><title>ULTRA UP — Command Center</title><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=Orbitron:wght@600;700;800&display=swap" rel="stylesheet"><style>
-:root{
-  --bg:#061317;
-  --side:#07171c;
-  --panel:#0d2229;
-  --line:rgba(166,242,248,.18);
-  --line2:rgba(196,250,255,.38);
-  --cyan:#5be6ef;
-  --cyan2:#dffeff;
-  --muted:#94b7bf;
-  --white:#f5feff;
-  --green:#9cf5d0;
-  --red:#ff9c9c;
-}
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#05090c"><title>ULTRA UP — Command Center</title><link rel="preconnect" href="https://fonts.googleapis.com">
 
-*{box-sizing:border-box}
-html{scrollbar-color:#5be6ef #07161b;scrollbar-width:thin}
-::-webkit-scrollbar{width:9px;height:9px}
-::-webkit-scrollbar-track{background:#07161b;border-left:1px solid #183a43}
-::-webkit-scrollbar-thumb{background:linear-gradient(180deg,#bdf8fc,#39c7d4);border:2px solid #07161b;border-radius:20px}
-::-webkit-scrollbar-thumb:hover{background:#e8feff}
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@500&family=Manrope:wght@500;700;800;900&family=Saira:ital,wdth,wght@0,100..125,500..900;1,100..125,500..900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#04161a;--cyan:#6ff0ee;--ice:#effeff;--white:#f5feff;--text:#f5feff;--muted:#97c0c4;--green:#9cf5d0;--red:#ff9ea4;--line:rgba(190,250,252,.14);--line2:rgba(200,252,255,.34);
+--glass:linear-gradient(160deg,rgba(38,98,104,.46),rgba(8,36,42,.78));--shadow:0 24px 60px -18px rgba(0,10,14,.75);--display:'Saira',Manrope,Arial,sans-serif;--ease:cubic-bezier(.2,.8,.2,1)}
+*,*:before,*:after{box-sizing:border-box}
+html{background:var(--bg);scroll-behavior:smooth;scroll-padding-top:110px;scrollbar-color:var(--cyan) #06191e;scrollbar-width:thin}
+html,body{overflow-x:clip}body{margin:0;min-height:100vh;color:var(--white);font:500 14px/1.6 Manrope,Arial,sans-serif;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:-20%;z-index:-3;pointer-events:none;background:radial-gradient(38% 34% at 20% 22%,rgba(70,190,190,.42),transparent 70%),radial-gradient(34% 30% at 82% 18%,rgba(170,236,240,.24),transparent 70%),radial-gradient(45% 40% at 68% 82%,rgba(36,140,126,.38),transparent 70%),linear-gradient(170deg,#0e373e,#071f25 55%,#03131a);animation:aurora 22s ease-in-out infinite alternate}
+body:after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;box-shadow:inset 0 0 140px 20px rgba(190,240,244,.13)}
+@keyframes aurora{to{transform:translate3d(4%,-3%,0) scale(1.08) rotate(2deg)}}
+#fxSnow{position:fixed;inset:0;width:100%;height:100%;z-index:-2;pointer-events:none}
+#fxBar{position:fixed;left:0;top:0;height:3px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,#2fc9cf,#fff);box-shadow:0 0 14px var(--cyan);z-index:20000;pointer-events:none}
+a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit}button{cursor:pointer}
+.hidden{display:none!important}.muted{color:var(--muted);font-size:12px}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+::selection{background:var(--cyan);color:#022}
 
-body{
-  margin:0;
-  position:relative;
-  background:
-    radial-gradient(ellipse at 68% 0%,rgba(120,224,234,.36) 0,transparent 44%),
-    radial-gradient(ellipse at 8% 85%,rgba(78,174,188,.34) 0,transparent 40%),
-    linear-gradient(180deg,#102a31 0%,#12313a 55%,#091c22 100%);
-  background-attachment:fixed;
-  color:var(--white);
-  font-family:Manrope,Arial,sans-serif;
-  overflow-x:hidden;
-}
+.btn{position:relative;isolation:isolate;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:44px;padding:11px 22px;border:0;border-radius:14px 4px 14px 4px;background:linear-gradient(180deg,#fff,#c8fbfb 45%,#5fe3e6);color:#032328;font:italic 800 12px var(--display);font-stretch:118%;letter-spacing:.08em;text-transform:uppercase;box-shadow:0 10px 28px -8px rgba(111,240,238,.6),inset 0 -3px 0 rgba(0,90,100,.18);transition:translate .25s var(--ease),box-shadow .25s,filter .25s}
+.btn:after{content:"";position:absolute;top:0;bottom:0;width:45%;left:-70%;transform:skewX(-22deg);background:linear-gradient(90deg,transparent,rgba(255,255,255,.95),transparent);animation:shine 4.5s ease-in-out infinite;pointer-events:none}
+@keyframes shine{0%,60%{left:-70%}85%,100%{left:140%}}
+.btn:hover{translate:0 -3px;box-shadow:0 18px 38px -8px rgba(111,240,238,.75)}
+.btn:active{scale:.97}.btn:disabled{opacity:.45;cursor:not-allowed;filter:grayscale(1)}
+.btn-outline,.btn.ghost{background:rgba(190,250,252,.07);color:var(--ice);box-shadow:inset 0 0 0 1px var(--line2)}
+.btn-outline:hover,.btn.ghost:hover{background:rgba(190,250,252,.16)}
+.btn-danger{background:linear-gradient(180deg,#ffe3e0,#ff8a90);color:#300608}
 
-/* Soft Glacial Mist & Grid */
-body:before{
-  content:"";
-  position:fixed;
-  inset:0;
-  pointer-events:none;
-  z-index:-1;
-  opacity:.18;
-  background-image:
-    linear-gradient(rgba(166,242,248,.11) 1px,transparent 1px),
-    linear-gradient(90deg,rgba(166,242,248,.11) 1px,transparent 1px);
-  background-size:68px 68px;
-  animation:adminGrid 38s linear infinite;
-}
-@keyframes adminGrid{to{background-position:68px 68px}}
+input,select,textarea{background:rgba(2,20,25,.72);border:1px solid var(--line);border-radius:12px;color:var(--white);padding:12px 14px;outline:none;transition:border-color .2s,box-shadow .2s}
+input:focus,select:focus,textarea:focus{border-color:var(--cyan);box-shadow:0 0 0 4px rgba(111,240,238,.16)}
+input[type=checkbox]{accent-color:var(--cyan)}
+.field{display:block;margin:14px 0;text-align:left;color:var(--muted);font-size:11px;font-weight:800;letter-spacing:.08em}
+.field input:not([type=checkbox]),.field textarea,.field select{display:block;width:100%;margin-top:7px}
 
-/* Delicate Falling Snowflakes across Admin Console */
-body:after{
-  content:"";
-  position:fixed;
-  inset:-120px 0 0 0;
-  z-index:25;
-  pointer-events:none;
-  opacity:.92;
-  background-image:
-    radial-gradient(2.2px 2.2px at 50px 70px,#ffffff 65%,transparent 70%),
-    radial-gradient(1.8px 1.8px at 175px 160px,#ffffff 68%,transparent 72%),
-    radial-gradient(3px 3px at 290px 110px,rgba(255,255,255,.88) 55%,transparent 72%),
-    radial-gradient(1.6px 1.6px at 115px 290px,#ffffff 68%,transparent 72%),
-    radial-gradient(2.5px 2.5px at 235px 350px,#ffffff 65%,transparent 74%),
-    radial-gradient(3.4px 3.4px at 335px 265px,#fff 62%,transparent 74%),
-    radial-gradient(2.2px 2.2px at 65px 365px,#fff 68%,transparent 72%),
-    radial-gradient(2.8px 2.8px at 315px 25px,#fff 65%,transparent 74%);
-  background-size:380px 380px;
-  animation:adminSnow 16s linear infinite;
-}
-@keyframes adminSnow{
-  0%{transform:translate3d(0,-120px,0)}
-  50%{transform:translate3d(20px,130px,0)}
-  100%{transform:translate3d(-10px,380px,0)}
-}
+/* snow cap, inspired by the logo */
+.cap{position:relative}
+.cap:before,.snowcap:before{content:"";position:absolute;left:6%;top:-2px;width:46%;height:16px;z-index:4;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 16' preserveAspectRatio='none'%3E%3Cpath d='M0 2Q50-2 100 1T200 2Q185 7 170 6Q160 15 148 8Q128 6 112 9Q100 16 90 8Q66 5 50 8Q40 13 32 7Q14 7 0 2Z' fill='%23effeff'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat;filter:drop-shadow(0 2px 3px rgba(80,190,230,.65))}
 
-button,input,textarea,select{font:inherit}
-.hidden{display:none!important}
-
-/* Frosted Login Screen */
+@keyframes rise{from{opacity:0;translate:0 26px;filter:blur(6px)}}
+@keyframes pop{from{opacity:0;scale:.92;translate:0 18px}}
+.toast{position:fixed;left:50%;bottom:24px;z-index:15000;translate:-50% 0;padding:13px 20px;border-radius:14px;background:rgba(10,52,60,.97);border:1px solid var(--line2);box-shadow:var(--shadow);font-size:12px;font-weight:700}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition-duration:.01ms!important;scroll-behavior:auto!important}.reveal{opacity:1!important;translate:none!important}#fxSnow{display:none}}
 .login{min-height:100vh;display:grid;place-items:center;padding:20px}
-.loginbox{
-  width:min(440px,100%);
-  background:linear-gradient(150deg,rgba(18,45,53,.92),rgba(9,23,28,.96));
-  backdrop-filter:blur(18px);
-  border:1px solid var(--line2);
-  border-top:2px solid rgba(255,255,255,.65);
-  border-radius:24px;
-  padding:34px;
-  box-shadow:0 30px 110px rgba(0,0,0,.78),0 0 60px rgba(154,248,255,.16);
-  text-align:center;
-  position:relative;
-  overflow:hidden;
-}
-.loginbox:before{content:"";position:absolute;top:-100px;left:20%;width:250px;height:200px;background:rgba(154,248,255,.22);filter:blur(55px)}
-.loginbox>*{position:relative}
-.loginbox img{
-  width:88px;
-  height:88px;
-  object-fit:cover;
-  border-radius:20px;
-  border:1px solid rgba(215,252,255,.5);
-  box-shadow:0 0 32px rgba(154,248,255,.42);
-}
-.loginbox h1{
-  font:800 25px Orbitron,sans-serif;
-  margin:20px 0 10px;
-  background:linear-gradient(180deg,#ffffff 40%,#a7f0f6 100%);
-  -webkit-background-clip:text;
-  -webkit-text-fill-color:transparent;
-}
-.loginbox h1 span{-webkit-text-fill-color:var(--cyan)}
-.loginbox p{color:var(--muted);font-size:12px;line-height:1.8}
-
-/* Inputs & Glacial Buttons */
-.field{display:block;text-align:left;color:#a5c7ce;font-size:10px;letter-spacing:1px;margin:16px 0}
-.field input,.field textarea,.field select{
-  display:block;
-  width:100%;
-  margin-top:8px;
-  padding:14px;
-  background:#08181e;
-  border:1px solid rgba(173,243,250,.28);
-  border-radius:10px;
-  color:white;
-  outline:none;
-}
-.field input:focus,.field textarea:focus,.field select:focus{
-  border-color:#ffffff;
-  box-shadow:0 0 0 3px rgba(164,248,255,.18);
-}
-
-.btn{
-  border:1px solid rgba(255,255,255,.55);
-  border-radius:10px;
-  padding:12px 16px;
-  background:linear-gradient(180deg,#ffffff 0%,#ccf9fc 42%,#5be6ef 100%);
-  color:#04181d;
-  font-weight:900;
-  font-size:10px;
-  letter-spacing:1px;
-  cursor:pointer;
-  box-shadow:0 8px 24px rgba(91,230,239,.24),inset 0 1px 1px #ffffff;
-  transition:.2s;
-}
-.btn:hover{filter:brightness(1.07);transform:translateY(-1px);box-shadow:0 12px 30px rgba(154,248,255,.38)}
-.ghost{
-  background:rgba(16,42,50,.85);
-  color:#e6feff;
-  border-color:var(--line2);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.14);
-}
-.ghost:hover{background:rgba(25,62,73,.95);border-color:#ffffff}
-.loginbox .btn{width:100%;margin-top:8px}
-.error{font-size:11px;color:var(--red);min-height:22px;margin-top:12px}
-
-/* Console Layout & Frosted Sidebar */
-.layout{display:grid;grid-template-columns:255px minmax(0,1fr);min-height:100vh}
-.sidebar{
-  height:100vh;
-  position:sticky;
-  top:0;
-  background:rgba(8,22,27,.82);
-  backdrop-filter:blur(20px);
-  border-right:1px solid var(--line);
-  padding:22px 17px;
-  display:flex;
-  flex-direction:column;
-  z-index:10;
-}
-.brand{display:flex;align-items:center;gap:11px;padding:0 7px 28px;font:800 12px Orbitron,sans-serif;letter-spacing:1px;color:#f3feff}
-.brand img{width:43px;height:43px;object-fit:cover;border-radius:12px;border:1px solid rgba(203,251,255,.45);box-shadow:0 0 22px rgba(154,248,255,.3)}
-.brand span{color:var(--cyan2)}
-.label{font:9px 'DM Mono',monospace;letter-spacing:2px;color:#7299a2;padding:15px 10px 8px}
-.nav button{
-  width:100%;
-  display:flex;
-  align-items:center;
-  gap:12px;
-  padding:13px 12px;
-  margin:3px 0;
-  border:1px solid transparent;
-  border-radius:10px;
-  background:none;
-  color:#9dc0c7;
-  text-align:left;
-  font-size:11px;
-  font-weight:800;
-  cursor:pointer;
-  transition:.2s;
-}
-.nav button:hover,.nav button.active{
-  background:linear-gradient(90deg,rgba(26,68,79,.88),rgba(13,34,40,.92));
-  border-color:rgba(196,250,255,.35);
-  color:#ffffff;
-  box-shadow:inset 0 0 24px rgba(154,248,255,.12);
-}
-.nav button.active:before{
-  content:"";
-  width:3px;
-  height:17px;
-  background:#ffffff;
-  border-radius:4px;
-  box-shadow:0 0 12px #aef7fc;
-  margin-left:-13px;
-}
-.side-bottom{margin-top:auto}
-.profile{border-top:1px solid var(--line);padding:16px 5px 0;display:flex;align-items:center;gap:10px}
-.avatar{width:38px;height:38px;flex:0 0 38px;overflow:hidden;border-radius:50%;background:rgba(26,68,79,.9);border:1px solid rgba(196,250,255,.35);color:#ffffff;display:grid;place-items:center;font-weight:900}.avatar img{width:100%;height:100%;object-fit:cover;display:block}
-.profile small{display:block;color:var(--muted);font-size:9px;margin-top:3px}
-
-/* Main Workspace & Snow-Capped Panels */
-.main{padding:30px 34px;min-width:0}
-.top{display:flex;justify-content:space-between;align-items:center;gap:20px;margin-bottom:27px}
-.kicker{font:10px 'DM Mono',monospace;letter-spacing:2px;color:#baf8fc}
-h1{
-  font:700 25px Orbitron,sans-serif;
-  margin:8px 0;
-  background:linear-gradient(180deg,#ffffff 40%,#a8f0f6 100%);
-  -webkit-background-clip:text;
-  -webkit-text-fill-color:transparent;
-}
-.sub{color:var(--muted);font-size:11px}
-.live{
-  font:9px 'DM Mono',monospace;
-  color:var(--green);
-  border:1px solid rgba(156,245,208,.38);
-  background:rgba(16,52,44,.75);
-  padding:9px 12px;
-  border-radius:30px;
-  box-shadow:0 0 18px rgba(156,245,208,.12);
-}
-
-.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}
-.card,.panel{
-  background:linear-gradient(150deg,rgba(17,43,51,.88),rgba(10,25,31,.94));
-  backdrop-filter:blur(14px);
-  border:1px solid var(--line);
-  border-top:2px solid rgba(255,255,255,.48);
-  border-radius:15px;
-  padding:18px;
-  position:relative;
-  overflow:hidden;
-  box-shadow:0 20px 60px rgba(2,10,14,.52),0 0 32px rgba(154,248,255,.08);
-}
-.card:after{content:"";position:absolute;right:-35px;top:-40px;width:110px;height:110px;border-radius:50%;background:rgba(164,248,255,.12);filter:blur(8px)}
-.card small{font:9px 'DM Mono',monospace;letter-spacing:1px;color:var(--muted)}
-.card strong{display:block;font:700 25px Orbitron,sans-serif;margin-top:14px;color:#ffffff}
-.card .hint{font-size:9px;color:#93bcc4;margin-top:8px}
-.panel{margin-top:16px}
-.panel-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:15px;font-size:11px;font-weight:900;letter-spacing:.6px;color:#f2feff}
-
-/* Tables, Pills & Actions */
-.table-wrap{overflow:auto}
-table{width:100%;border-collapse:collapse;min-width:680px}
-th,td{text-align:left;padding:13px 10px;border-bottom:1px solid rgba(166,242,248,.14);font-size:10px}
-th{font:9px 'DM Mono',monospace;letter-spacing:1px;color:#8eb5be}
-td{color:#e3f8fa}
-.pill{display:inline-block;border-radius:30px;padding:5px 8px;background:rgba(24,62,72,.88);border:1px solid rgba(186,248,255,.28);color:#e4feff;font:9px 'DM Mono',monospace}
-.muted{color:var(--muted)}
-.actions{display:flex;gap:6px}
-.tiny{
-  padding:7px 9px;
-  border:1px solid var(--line2);
-  border-radius:7px;
-  background:rgba(18,47,56,.88);
-  color:#e4feff;
-  font-size:9px;
-  cursor:pointer;
-  transition:.18s;
-}
-.tiny:hover{border-color:#ffffff;color:#ffffff}
-.tiny.danger{color:var(--red);border-color:rgba(255,156,156,.35)}
-
-.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:0 15px}
-.full{grid-column:1/-1}
-.empty{padding:35px;text-align:center;color:var(--muted);font-size:11px}
-
-.toast{
-  position:fixed;
-  bottom:22px;
-  right:22px;
-  background:rgba(18,50,59,.94);
-  backdrop-filter:blur(12px);
-  border:1px solid rgba(215,252,255,.55);
-  border-radius:11px;
-  padding:13px 17px;
-  font-size:11px;
-  color:#f2feff;
-  display:none;
-  z-index:50;
-  box-shadow:0 14px 40px rgba(0,0,0,.65);
-}
-.toast.show{display:block}
-
-.bar{height:5px;background:#0e262e;border-radius:5px;overflow:hidden;margin-top:10px}
-.bar i{display:block;height:100%;background:linear-gradient(90deg,#6cecf5,#ffffff);border-radius:5px}
-.statusline{display:flex;justify-content:space-between;gap:10px;font-size:10px;color:var(--muted);margin:13px 0}
-.mobilehead{display:none}
-
-/* Confirm Modal */
-.modal-backdrop{position:fixed;inset:0;background:rgba(3,12,16,.82);backdrop-filter:blur(10px);display:none;align-items:center;justify-content:center;padding:18px;z-index:100}
-.modal-backdrop.show{display:flex}
-.confirm-card{
-  width:min(430px,100%);
-  background:linear-gradient(150deg,rgba(19,47,56,.96),rgba(9,23,28,.98));
-  border:1px solid var(--line2);
-  border-top:2px solid rgba(255,255,255,.65);
-  border-radius:19px;
-  padding:24px;
-  box-shadow:0 25px 90px rgba(0,0,0,.85),0 0 45px rgba(154,248,255,.18);
-  position:relative;
-  overflow:hidden;
-}
-.confirm-card:before{content:"";position:absolute;inset:-90px auto auto 35%;width:180px;height:150px;background:rgba(154,248,255,.22);filter:blur(45px);pointer-events:none}
-.confirm-card>*{position:relative}
-.confirm-kicker{font:10px Orbitron,sans-serif;letter-spacing:2px;color:#baf8fc}
-.confirm-title{font:700 18px Orbitron,sans-serif;margin:12px 0;color:#ffffff}
-.confirm-message{font-size:12px;line-height:1.8;color:#a5c7ce}
-.confirm-actions{display:flex;justify-content:flex-end;gap:9px;margin-top:22px}
-.btn-danger{background:linear-gradient(110deg,#ffd1c9,#ff7d7d);border-color:#ffd1c9;color:#250606}
-.stock-note{font-size:10px;color:#93bcc4;line-height:1.7;margin-top:6px}
-
-/* Responsive */
-@media(max-width:950px){
-  .layout{grid-template-columns:1fr}
-  .sidebar{height:auto;position:relative;padding:12px 15px}
-  .brand{padding-bottom:10px}
-  .label{display:none}
-  .nav{display:flex;overflow:auto;gap:4px}
-  .nav button{white-space:nowrap;width:auto}
-  .nav button.active:before{display:none}
-  .side-bottom{display:none}
-  .main{padding:20px}
-  .cards{grid-template-columns:repeat(2,1fr)}
-}
-@media(max-width:560px){
-  .main{padding:14px}
-  .top{align-items:flex-start}
-  .top h1{font-size:20px}
-  .formgrid{grid-template-columns:1fr}
-  .full{grid-column:auto}
-  .cards{gap:8px}
-  .card{padding:13px}
-  .card strong{font-size:20px}
-  .live{font-size:8px}
-}</style>
-<style id="ultra-performance-patch">
-/* Admin console performance pass. */
-body { background-attachment:scroll !important; }
-body::before { animation:none !important; }
-body::after { display:none !important; animation:none !important; }
-*, *::before, *::after { -webkit-backdrop-filter:none !important; backdrop-filter:none !important; }
-.loginbox::before, .confirm-card::before, .card::after { display:none !important; filter:none !important; }
-.card, .panel, .sidebar, .loginbox, .confirm-card { box-shadow:0 12px 34px rgba(2,10,14,.34) !important; }
-button, a, input, textarea, select, .card, .panel, .nav button, .tiny {
-  transition-property:transform, opacity, color, background-color, border-color, box-shadow !important;
-  transition-duration:140ms !important;
-  transition-timing-function:ease-out !important;
-}
-button:active, .btn:active { transform:translateY(0) scale(.985); }
-@media (prefers-reduced-motion:reduce) {
-  *, *::before, *::after { animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; }
-}
+.loginbox{width:min(440px,100%);padding:36px;text-align:center;border-radius:48px 14px;background:var(--glass);border:1px solid var(--line2);box-shadow:var(--shadow);animation:pop .8s var(--ease) backwards}
+.loginbox img{width:100px;height:100px;object-fit:cover;border-radius:30px 8px;box-shadow:0 0 50px #6ff0ee66;animation:float 5s ease-in-out infinite}@keyframes float{50%{translate:0 -10px}}
+.loginbox h1{margin:18px 0 8px;font:italic 900 27px var(--display);font-stretch:122%}.loginbox h1 span,.brand span{color:var(--cyan)}.loginbox p{color:var(--muted);font-size:12px}
+.loginbox .btn{width:100%;margin-top:10px}#step1,#step2{animation:rise .5s var(--ease)}.error{min-height:20px;margin-top:10px;color:var(--red);font-size:12px}
+.layout{display:grid;grid-template-columns:250px minmax(0,1fr);min-height:100vh}
+.sidebar{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;overflow-y:auto;padding:20px 15px;background:#04212999;backdrop-filter:blur(16px);border-right:1px solid var(--line);animation:slideL .7s var(--ease) backwards}@keyframes slideL{from{opacity:0;translate:-60px 0}}
+.brand{display:flex;align-items:center;gap:10px;font:italic 900 12px var(--display);font-stretch:118%;white-space:nowrap}.brand img{width:42px;height:42px;object-fit:cover;border-radius:13px}
+.label{margin:22px 10px 8px;font-size:9px;font-weight:900;letter-spacing:.22em;color:var(--muted)}
+.nav button{display:block;width:100%;margin:2px 0;padding:10px 13px;text-align:left;border:0;border-radius:13px 4px;background:none;color:var(--muted);font-size:12px;font-weight:800;transition:.25s var(--ease)}
+.nav button:hover{translate:5px 0;color:#fff;background:#ffffff0d}.nav button.active{background:var(--ice);color:#05333a;box-shadow:0 0 22px #6ff0ee55}
+.side-bottom{margin-top:auto;padding-top:14px}.profile{display:flex;align-items:center;gap:10px;padding-top:14px;border-top:1px solid var(--line)}.profile b,.profile small{display:block;overflow:hidden;text-overflow:ellipsis}.profile small{color:var(--muted);font-size:10px}
+.avatar{width:40px;height:40px;flex:none;display:grid;place-items:center;overflow:hidden;border-radius:50%;background:var(--ice);color:#05333a;font-weight:900}.avatar img{width:100%;height:100%;object-fit:cover}
+.main{min-width:0;padding:28px 32px}.top{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:24px}
+.kicker,.confirm-kicker{color:var(--cyan);font:700 10px var(--display);letter-spacing:.24em}
+h1#title{margin:4px 0;font:italic 900 clamp(24px,3.4vw,38px) var(--display);font-stretch:122%;text-transform:uppercase}.sub{color:var(--muted);font-size:12px}
+.live{padding:8px 14px;border-radius:30px;border:1px solid #9cf5d066;background:#10483a99;color:var(--green);font:700 10px 'DM Mono',monospace;white-space:nowrap;animation:ping 2s infinite}@keyframes ping{from{box-shadow:0 0 0 0 #9cf5d066}to{box-shadow:0 0 0 12px transparent}}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.card,.panel{border-radius:28px 9px;background:var(--glass);border:1px solid var(--line);box-shadow:var(--shadow);animation:rise .6s var(--ease) backwards}
+.card{padding:20px;transition:transform .2s ease-out,border-color .3s}.card:hover{border-color:var(--cyan)}
+.card:nth-child(2){animation-delay:.06s}.card:nth-child(3){animation-delay:.12s}.card:nth-child(4){animation-delay:.18s}.card:nth-child(n+5){animation-delay:.26s}
+.card small{font-size:9px;font-weight:900;letter-spacing:.14em;color:var(--muted)}.card strong{display:block;margin:10px 0 4px;font:italic 900 29px var(--display);overflow-wrap:anywhere}.hint{font-size:11px;color:var(--muted)}
+.panel{margin-top:18px;padding:22px}.panel-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:4px 0 14px;font:italic 800 13px var(--display);letter-spacing:.08em}
+.table-wrap{overflow:auto}table{width:100%;min-width:680px;border-collapse:collapse}th,td{padding:13px 10px;text-align:left;border-bottom:1px solid var(--line);font-size:12px}th{font-size:9px;letter-spacing:.13em;color:var(--muted)}tbody tr{transition:background .2s;animation:rise .4s var(--ease) backwards}tbody tr:hover{background:#6ff0ee14}
+.pill{display:inline-block;padding:4px 10px;border-radius:30px;border:1px solid var(--line2);background:#17535b88;font:700 9px 'DM Mono',monospace}
+.actions{display:flex;gap:7px;align-items:center;flex-wrap:wrap}.tiny{padding:7px 11px;border-radius:9px;border:1px solid var(--line2);background:#ffffff0d;color:#eaffff;font-size:10px;font-weight:800;transition:.2s}.tiny:hover{translate:0 -2px;background:var(--ice);color:#05333a}.tiny.danger{color:var(--red);border-color:#ff9ea466}.tiny.danger:hover{background:var(--red);color:#300}
+.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}.full{grid-column:1/-1}.stock-note{display:block;margin-top:7px;font-size:11px;color:var(--muted)}
+.empty{padding:32px;text-align:center;color:var(--muted)}
+.statusline{display:flex;justify-content:space-between;gap:10px;margin:14px 0 6px;font-size:12px}.bar{height:7px;border-radius:9px;overflow:hidden;background:#031c22}.bar i{display:block;height:100%;background:linear-gradient(90deg,#3bd3d8,#fff);animation:grow 1.2s var(--ease) backwards}@keyframes grow{from{width:0}}
+.toast{display:none}.toast.show{display:block;animation:pop .35s var(--ease)}
+.modal-backdrop{position:fixed;inset:0;z-index:100;display:none;place-items:center;padding:18px;background:#021014b3;backdrop-filter:blur(8px)}.modal-backdrop.show{display:grid}
+.confirm-card{width:min(430px,100%);padding:26px;border-radius:30px 9px;background:#0a2d35;border:1px solid var(--line2);box-shadow:var(--shadow);animation:pop .35s var(--ease)}.confirm-title{margin:12px 0;font:italic 900 20px var(--display)}.confirm-message{color:var(--muted)}.confirm-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:20px}
+@media(max-width:950px){.layout{grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr}.sidebar{position:static;height:auto;padding:12px}.label,.profile{display:none}.nav{display:flex;gap:5px;overflow-x:auto;margin-top:10px}.nav button{width:auto;white-space:nowrap}.side-bottom{margin:8px 0 0;padding:0}.main{padding:18px}.cards{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.formgrid{grid-template-columns:1fr}.full{grid-column:auto}.cards{gap:9px}.card{padding:14px}.card strong{font-size:21px}.live{display:none}}
 </style>
-
 </head><body>
-<section class="login" id="login"><div class="loginbox"><img src="/logo.png" alt="ULTRA"><h1>ULTRA <span>COMMAND</span></h1><p>Administrator gateway. Access is available to members of the authorized Discord server.</p><div id="step1"><label class="field">DISCORD USER ID<input id="discordId" placeholder="Enter your Discord ID" inputmode="numeric"></label><button class="btn" onclick="requestCode()">REQUEST SECURE ACCESS CODE ↗</button></div><div id="step2" class="hidden"><label class="field">6-DIGIT VERIFICATION CODE<input id="otp" maxlength="6" inputmode="numeric" placeholder="000000"></label><button class="btn" onclick="verifyCode()">VERIFY & OPEN DASHBOARD</button><button class="btn ghost" onclick="back()">USE A DIFFERENT ID</button></div><div class="error" id="loginError"></div></div></section>
+<section class="login" id="login"><div class="loginbox cap"><img src="/logo.png" alt="ULTRA"><h1>ULTRA <span>COMMAND</span></h1><p>Administrator gateway. Access is available to members of the authorized Discord server.</p><div id="step1"><label class="field">DISCORD USER ID<input id="discordId" placeholder="Enter your Discord ID" inputmode="numeric"></label><button class="btn" onclick="requestCode()">REQUEST SECURE ACCESS CODE ↗</button></div><div id="step2" class="hidden"><label class="field">6-DIGIT VERIFICATION CODE<input id="otp" maxlength="6" inputmode="numeric" placeholder="000000"></label><button class="btn" onclick="verifyCode()">VERIFY & OPEN DASHBOARD</button><button class="btn ghost" onclick="back()">USE A DIFFERENT ID</button></div><div class="error" id="loginError"></div></div></section>
 <div class="layout hidden" id="app"><aside class="sidebar"><div class="brand"><img src="/logo.png" alt="">ULTRA <span>COMMAND</span></div><div class="label">CONTROL CENTER</div><nav class="nav"><button class="active" data-page="overview" onclick="page('overview')">▦ &nbsp; Dashboard</button><button data-page="products" onclick="page('products')">◇ &nbsp; Products</button><button data-page="customers" onclick="page('customers')">♙ &nbsp; Customers</button><button data-page="vouches" onclick="page('vouches')">★ &nbsp; Vouches</button><button data-page="coupons" onclick="page('coupons')">％ &nbsp; Coupons</button><button data-page="webhooks" onclick="page('webhooks')">⌁ &nbsp; Webhook Logs</button><button data-page="invoices" onclick="page('invoices')">▤ &nbsp; Invoices</button><button data-page="orders" onclick="page('orders')">▤ &nbsp; Orders & Payments</button><button data-page="activity" onclick="page('activity')">◷ &nbsp; Activity Logs</button><button data-page="updates" onclick="page('updates')">↻ &nbsp; Store Updates</button><button data-page="settings" onclick="page('settings')">⚙ &nbsp; Settings</button></nav><div class="side-bottom"><div class="profile"><div class="avatar" id="adminAvatar">U</div><div style="min-width:0"><b id="adminName" style="font-size:10px">Authorized Admin</b><small id="adminId">Discord member</small></div></div><button class="btn ghost" style="width:100%;margin-top:13px" onclick="logout()">SIGN OUT</button></div></aside><main class="main"><header class="top"><div><div class="kicker">ULTRA UP / PRIVATE SYSTEM</div><h1 id="title">Overview</h1><div class="sub" id="subtitle">Your store at a glance.</div></div><div class="live">● SYSTEM OPERATIONAL</div></header><div id="content"></div></main></div><div class="toast" id="toast"></div>
 <div class="modal-backdrop" id="confirmModal" role="dialog" aria-modal="true" aria-labelledby="confirmTitle"><div class="confirm-card"><div class="confirm-kicker">ULTRA UP / CONFIRM ACTION</div><div class="confirm-title" id="confirmTitle">ARE YOU SURE?</div><div class="confirm-message" id="confirmMessage">Please confirm this action.</div><div class="confirm-actions"><button class="btn ghost" onclick="resolveConfirm(false)">CANCEL</button><button class="btn btn-danger" id="confirmYes" onclick="resolveConfirm(true)">CONFIRM</button></div></div></div>
 <script>
-const $=id=>document.getElementById(id);let currentProducts=[];
-async function api(url,opts={}){let r;try{r=await fetch(url,{credentials:'same-origin',...opts,headers:{'Content-Type':'application/json',...(opts.headers||{})}})}catch(err){throw Error('Cannot connect to the server. Check that server.js is running and try again.')}const raw=await r.text();let d={};try{d=raw?JSON.parse(raw):{}}catch{d={error:raw.slice(0,220)}}if(!r.ok)throw Error(d.error||`Request failed (HTTP ${r.status})`);return d}
+const $=id=>document.getElementById(id);let currentProducts=[];let isAuthenticated=false;
+async function api(url,opts={}){let r;try{r=await fetch(url,{credentials:'include',...opts,headers:{'Content-Type':'application/json',...(opts.headers||{})}})}catch(err){throw Error('Cannot connect to the server. Check that server.js is running and try again.')}const raw=await r.text();let d={};try{d=raw?JSON.parse(raw):{}}catch{d={error:raw.slice(0,220)}}if(!r.ok){if(r.status===401&&isAuthenticated){toast('Session expired on server.')}throw Error(d.error||`Request failed (HTTP ${r.status})`)}return d}
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function toast(s){$('toast').textContent=s;$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),2800)}
 let confirmResolver=null;function uiConfirm(message,title='CONFIRM ACTION',yes='CONFIRM'){return new Promise(resolve=>{confirmResolver=resolve;$('confirmTitle').textContent=title;$('confirmMessage').textContent=message;$('confirmYes').textContent=yes;$('confirmModal').classList.add('show')})}function resolveConfirm(value){$('confirmModal').classList.remove('show');if(confirmResolver){confirmResolver(value);confirmResolver=null}}
 async function requestCode(){try{const discordId=$('discordId').value.trim();await api('/api/admin/request-code',{method:'POST',body:JSON.stringify({discordId})});$('step1').classList.add('hidden');$('step2').classList.remove('hidden');$('loginError').textContent='Code sent. Check your Discord DMs.'}catch(e){$('loginError').textContent=e.message}}
 function back(){$('step2').classList.add('hidden');$('step1').classList.remove('hidden');$('loginError').textContent=''}
 async function verifyCode(){try{await api('/api/admin/verify-code',{method:'POST',body:JSON.stringify({discordId:$('discordId').value.trim(),code:$('otp').value.trim()})});await boot()}catch(e){$('loginError').textContent=e.message}}
-async function boot(){try{const d=await api('/api/admin/me');$('adminId').textContent=d.id||'Authorized admin';$('adminName').textContent=d.globalName||d.username||'Authorized Admin';$('adminAvatar').innerHTML=d.avatarUrl?`<img src="${esc(d.avatarUrl)}" alt="Discord avatar" referrerpolicy="no-referrer">`:'U';$('login').classList.add('hidden');$('app').classList.remove('hidden');page('overview');const linkResult=new URLSearchParams(location.search).get('discord_link');if(linkResult){toast(linkResult==='success'?'Discord profile linked successfully.':linkResult==='cancelled'?'Discord linking cancelled.':'Discord linking failed.');history.replaceState({},'',location.pathname)}}catch{}}
-async function logout(){try{await api('/api/admin/logout',{method:'POST'})}catch{}location.reload()}
+async function boot(){try{const d=await api('/api/admin/me');isAuthenticated=true;$('adminId').textContent=d.id||'Authorized admin';$('adminName').textContent=d.globalName||d.username||'Authorized Admin';$('adminAvatar').innerHTML=d.avatarUrl?`<img src="${esc(d.avatarUrl)}" alt="Discord avatar" referrerpolicy="no-referrer">`:'U';$('login').classList.add('hidden');$('app').classList.remove('hidden');page('overview');const linkResult=new URLSearchParams(location.search).get('discord_link');if(linkResult){toast(linkResult==='success'?'Discord profile linked successfully.':linkResult==='cancelled'?'Discord linking cancelled.':'Discord linking failed.');history.replaceState({},'',location.pathname)}}catch{if(!isAuthenticated){$('login').classList.remove('hidden');$('app').classList.add('hidden')}}}
+async function logout(){isAuthenticated=false;try{await fetch('/api/admin/logout',{method:'POST',credentials:'include'})}catch{}window.location.replace('/admin')}
 function page(name){document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===name));const names={overview:'Dashboard',products:'Products',customers:'Customers',vouches:'Vouches',coupons:'Coupons',webhooks:'Webhook Logs',invoices:'Invoices',orders:'Orders & Payments',activity:'Activity Logs',updates:'Store Updates',settings:'Settings'};$('title').textContent=names[name]||name;$('subtitle').textContent=({overview:'Your store at a glance.',products:'Build and manage your product catalogue.',customers:'Manage Discord customer IDs, purchase history and wallet credit.',vouches:'Publish and moderate customer reviews.',coupons:'Create and manage discount codes.',webhooks:'Payment and integration event history.',invoices:'Review order invoices and payment status.',orders:'Track incoming Litecoin payments.',activity:'A timeline of security and store events.',updates:'Publish and manage public store updates.',settings:'Configuration and system health.'})[name]||'';({overview:overviewPage,products:productsPage,customers:customersPage,vouches:vouchesPage,coupons:couponsPage,webhooks:webhooksPage,invoices:invoicesPage,orders:ordersPage,activity:activityPage,updates:updatesPage,settings:settingsPage})[name]()}
 function tableOrders(rows){return rows.length?`<div class="table-wrap"><table><thead><tr><th>ORDER ID</th><th>DISCORD ID</th><th>AMOUNT LTC</th><th>STATUS</th><th>CREATED</th></tr></thead><tbody>${rows.map(o=>`<tr><td>${esc(o.id)}</td><td>${esc(o.discordId||"—")}</td><td>${o.amountLtc}</td><td><span class="pill">${esc(o.status)}</span></td><td>${new Date(o.createdAt).toLocaleString()}</td></tr>`).join('')}</tbody></table></div>`:'<div class="empty">No orders have been created yet.</div>'}
 async function overviewPage(){try{const d=await api('/api/admin/overview');$('content').innerHTML=`<div class="cards">${[['TOTAL REVENUE','$'+Number(d.revenueUsd||0).toFixed(2),'Confirmed orders only'],['TOTAL ORDERS',d.orders,'All created orders'],['PENDING PAYMENTS',d.pending,'Awaiting LTC confirmation'],['ACTIVE PRODUCTS',d.activeProducts,'Visible in store'],['CUSTOMERS',d.customers||0,'Unique order emails / accounts'],['REVIEWS',d.reviews||0,'Customer feedback submitted'],['OUT OF STOCK',d.outOfStock||0,'Unavailable products'],['EMAIL SUBSCRIBERS',d.subscribers||0,'Store notification subscribers']].map(x=>`<div class="card"><small>${x[0]}</small><strong>${x[1]}</strong><div class="hint">${x[2]}</div></div>`).join('')}</div><div class="panel"><div class="panel-head">RECENT ORDERS <button class="tiny" onclick="page('orders')">VIEW ALL ↗</button></div>${tableOrders(d.recent)}</div>`}catch(e){toast(e.message)}}
@@ -485,4 +195,35 @@ async function saveSettings(){try{await api('/api/admin/settings',{method:'PUT',
 
 function durationLabel(ms){const total=Math.max(0,Math.floor(ms/1000)),d=Math.floor(total/86400),h=Math.floor(total%86400/3600),m=Math.floor(total%3600/60);return `${d}d ${h}h ${m}m`}
 boot();
-</script></body></html>
+</script><script>
+(()=>{
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* scroll progress */
+const bar=document.body.appendChild(Object.assign(document.createElement('div'),{id:'fxBar'}));
+addEventListener('scroll',()=>{const m=document.documentElement.scrollHeight-innerHeight;bar.style.transform=`scaleX(${m>0?scrollY/m:0})`},{passive:true});
+if(calm)return;
+/* six-arm snowflakes with depth, the mouse pushes the wind */
+const c=document.body.appendChild(Object.assign(document.createElement('canvas'),{id:'fxSnow'})),g=c.getContext('2d');
+const sprite=document.createElement('canvas');sprite.width=sprite.height=64;
+const s=sprite.getContext('2d');s.translate(32,32);s.strokeStyle='#effeff';s.lineWidth=4;s.lineCap='round';
+for(let i=0;i<6;i++){s.beginPath();s.moveTo(0,0);s.lineTo(0,-28);s.moveTo(0,-15);s.lineTo(-8,-23);s.moveTo(0,-15);s.lineTo(8,-23);s.stroke();s.rotate(Math.PI/3)}
+let W,H,flakes=[],wind=0,target=0,last=0;
+const make=y=>{const d=Math.random();return{x:Math.random()*W,y:y??Math.random()*H,d,r:d>.9?7+Math.random()*9:1+d*2.4,a:Math.random()*6.3,v:18+d*46}};
+const size=()=>{const k=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;c.width=W*k;c.height=H*k;g.setTransform(k,0,0,k,0,0);flakes=Array.from({length:Math.min(100,Math.round(W/13))},()=>make())};
+size();addEventListener('resize',size);
+addEventListener('pointermove',e=>target=(e.clientX/W-.5)*60,{passive:true});
+const tick=t=>{const dt=Math.min((t-last)/1000,.05);last=t;wind+=(target-wind)*.02;g.clearRect(0,0,W,H);
+for(const f of flakes){f.y+=f.v*dt;f.x+=(Math.sin(f.a+=dt)*14+wind*f.d)*dt;if(f.y>H+24)Object.assign(f,make(-24));f.x=(f.x+W)%W;g.globalAlpha=.35+f.d*.55;
+if(f.r>5){g.save();g.translate(f.x,f.y);g.rotate(f.a*.5);g.drawImage(sprite,-f.r,-f.r,f.r*2,f.r*2);g.restore()}else{g.fillStyle='#effeff';g.beginPath();g.arc(f.x,f.y,f.r,0,6.3);g.fill()}}
+requestAnimationFrame(tick)};
+requestAnimationFrame(tick);
+/* 3D tilt and light spot on cards */
+if(matchMedia('(hover: hover)').matches){
+let cur=null;
+document.addEventListener('pointermove',e=>{const el=e.target.closest?.('.product,.benefit,.stat,.card:not(.welcome):not(.section-card):not(.balance-card),.logo-frame');
+if(cur&&cur!==el)cur.style.transform='';cur=el;if(!el)return;const r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
+el.style.setProperty('--mx',x*100+'%');el.style.setProperty('--my',y*100+'%');el.style.transform=`perspective(800px) rotateX(${(.5-y)*7}deg) rotateY(${(x-.5)*7}deg) translateY(-5px)`},{passive:true});
+}
+})();
+</script>
+</body></html>
